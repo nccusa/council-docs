@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>議會文件產生器｜政大學生會</title>
+<meta name="description" content="國立政治大學學生會幹事會：產生送學生議會的提案單、咨文與工作報告。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 學生自治的公文室，安靜、正式、有自信：像一份印得很好的議事手冊
+   IDEA: 目錄頁＋印刷樣張：左邊是一行一個的大字文件目錄，右邊是那份公文的樣張（參考庫：Locomotive 列表、Rejouice 懸停預覽、COLLINS 細線清單）
+   PICTURE: 右側大張 A4 樣張，跟著你指到的文件即時換；直排明體標籤（參考庫：nanameue、國家兩廳院直排標題）
+   COLOUR and TYPE: 白紙、墨黑、學生會 logo 浪花的海藍 #1F4E5A 只當重點；標題 Noto Serif TC 900，內文 Noto Sans TC 行高 1.8（參考庫：Stanford、報導者、ほぼ日）
+   LAYOUT: 大標→一句話問題→目錄＋樣張；填寫頁左欄底線式欄位、右欄樣張；直角黑色按鈕（參考庫：Whatever、teenage engineering）*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d0e0e);--ink:light-dark(#0b0b0b,#f2f2f0);--mid:light-dark(#555,#a8a8a4);--line:light-dark(#e6e6e3,#272828);--rule:light-dark(#0b0b0b,#f2f2f0);
+--soft:light-dark(#f4f4f2,#171818);--desk:light-dark(#ececea,#1a1b1b);--sea:light-dark(#1f4e5a,#8fc3c6);--seaink:light-dark(#fff,#0b1314);
+--warn:light-dark(#8a4b00,#f3c46b);--ok:light-dark(#1e6a43,#86d3a6);--ease:cubic-bezier(.19,1,.22,1);--pad:max(4vw,18px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:.02em}
+button{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+.serif{font-family:"Noto Serif TC","Songti TC",serif}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 14px;z-index:20}.skip:focus{left:12px}
+[hidden]{display:none!important}
+/* top */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{max-width:1440px;margin:auto;padding:12px var(--pad);display:flex;align-items:center;gap:14px}
+.logo{height:36px;width:auto;display:block}.lg-w{display:none}
+:root[data-theme=dark] .lg-b{display:none}:root[data-theme=dark] .lg-w{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-b{display:none}:root:not([data-theme=light]) .lg-w{display:block}}
+.name{font-size:14px;line-height:1.4}.name b{display:block;font-weight:700;font-size:15px}
+.steps{margin-left:auto;display:flex;gap:22px;list-style:none;padding:0;margin-block:0;counter-reset:s;font-size:13.5px;color:var(--mid)}
+.steps li{display:flex;gap:6px;align-items:baseline}
+.steps li::before{counter-increment:s;content:counter(s);font-family:"Noto Serif TC",serif;font-weight:700}
+.steps li.on{color:var(--ink);font-weight:700;box-shadow:0 2px 0 var(--ink)}
+.steps li.done{color:var(--mid)}.steps li.done::before{content:"✓"}
+.wrap{max-width:1440px;margin:auto;padding:0 var(--pad)}
+/* pick: hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;padding:clamp(40px,6vw,96px) 0 clamp(28px,3vw,44px);border-bottom:2px solid var(--rule)}
+.kicker{font-size:13.5px;color:var(--mid);margin:0 0 18px;letter-spacing:.08em}
+h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(56px,10.5vw,164px);line-height:.98;letter-spacing:-.01em;margin:0}
+h1:focus{outline:none}
+.intro{font-size:17px;line-height:1.85;margin:0;max-width:26em}
+.resume{margin-top:16px;font-size:15px;color:var(--mid)}.resume:empty{display:none}
+.resume button{border:0;background:none;padding:8px 0;min-height:40px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+/* question sentence */
+.ask{padding:22px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 6px}
+.ask legend{float:left;font-weight:700;margin-right:10px;padding:0}
+.ask fieldset{border:0;margin:0;padding:0;display:contents}
+.qq{display:inline-flex;align-items:center;cursor:pointer;font-family:"Noto Serif TC",serif;font-weight:700;font-size:clamp(17px,1.6vw,21px);padding:4px 12px;min-height:44px;border:1px solid var(--line);transition:background .3s var(--ease),color .3s var(--ease),border-color .3s}
+.qq:hover{border-color:var(--ink)}
+.qq input{position:absolute;opacity:0;width:1px;height:1px}
+.qq:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qq:has(input:focus-visible){outline:2px solid var(--sea);outline-offset:3px}
+.answer{flex-basis:100%;margin:10px 0 0;font-size:15.5px}.answer:empty{display:none}
+.answer b{font-weight:700}
+.answer button{border:0;background:none;padding:0;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+/* index + specimen */
+.index{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);padding:8px 0 clamp(48px,6vw,96px)}
+.list{list-style:none;margin:0;padding:0}
+.row{border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;padding:22px 0 20px;transition:opacity .4s var(--ease)}
+.row.dim{opacity:.28}.row.hit .nm{color:var(--sea)}
+.nm{grid-column:1;border:0;background:none;padding:0;text-align:left;font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.1;letter-spacing:0;min-height:48px;display:inline-flex;align-items:baseline;gap:14px;transition:transform .7s var(--ease),color .3s}
+.nm small{font-family:"Noto Sans TC",sans-serif;font-weight:500;font-size:13px;color:var(--mid);letter-spacing:.06em}
+.row:hover .nm,.row:focus-within .nm{transform:translateX(10px)}
+.arrow{grid-column:2;grid-row:1;align-self:center;font-size:28px;transition:transform .7s var(--ease)}
+.row:hover .arrow{transform:translateX(6px)}
+.when{grid-column:1/-1;margin:6px 0 0;font-size:15px;color:var(--mid)}
+.subs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}
+.subs button{border:0;background:none;padding:6px 0;min-height:36px;font-size:15px;font-weight:500;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:6px}
+.subs button:hover{text-decoration-color:var(--ink)}
+.spec{position:sticky;top:90px;align-self:start;margin-top:22px}
+.specbox{position:relative;background:var(--desk);aspect-ratio:.86;overflow:hidden}
+.specbox .paper{position:absolute;left:45%;top:7%;width:794px;min-height:1123px;transform-origin:top center;transform:translateX(-50%) scale(var(--sc,.5));box-shadow:0 1px 2px #0002,0 20px 50px #0002;pointer-events:none;transition:opacity .35s}
+.specbox .paper.fade{opacity:0}
+.vlabel{position:absolute;right:14px;top:18px;writing-mode:vertical-rl;font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(22px,2.4vw,34px);letter-spacing:.12em;color:var(--ink);z-index:1}
+.speccap{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--mid);margin-top:10px}
+.faq{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0 48px;border-top:2px solid var(--rule);padding-bottom:72px}
+.faq h2{grid-column:1/-1;font-family:"Noto Serif TC",serif;font-size:28px;margin:28px 0 8px}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font-family:"Noto Serif TC",serif}.faq details[open] summary::after{content:"−"}
+.faq p{margin:8px 0 0;color:var(--mid);font-size:15px}
+/* edit */
+.ehead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;padding:22px 0 20px;border-bottom:2px solid var(--rule)}
+.back{grid-column:1/-1;justify-self:start;border:0;background:none;padding:0;min-height:36px;font-size:14.5px;color:var(--mid)}.back:hover{color:var(--ink)}
+.st{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(36px,5vw,68px);line-height:1.05;margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.st:focus{outline:none}
+.st .tag{font-family:"Noto Sans TC",sans-serif;font-size:15px;font-weight:700;color:var(--sea);letter-spacing:.06em}
+.sp{grid-column:1;margin:0;font-size:15px;color:var(--mid);max-width:44em}
+.sw{grid-column:2;grid-row:2/4;align-self:end;border:1px solid var(--ink);background:none;padding:10px 16px;min-height:44px;font-size:14.5px;font-weight:500}
+.sw:hover{background:var(--ink);color:var(--bg)}
+.editor{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start;padding:8px 0 80px}
+@media(max-width:1040px){.editor{grid-template-columns:minmax(0,1fr)}}
+.grp{border-bottom:1px solid var(--line);padding:22px 0 18px}
+.grp>h2{font-family:"Noto Serif TC",serif;font-weight:700;font-size:21px;margin:0 0 6px;letter-spacing:.04em}
+.fld{padding:10px 0 6px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}
+label,.lab{display:block;font-weight:500;font-size:14px;margin:0 0 2px}
+.hint{display:block;font-weight:400;color:var(--mid);font-size:13px;line-height:1.6}
+input:not([type=radio]):not([type=checkbox]),select,textarea{width:100%;font:17px/1.7 "Noto Sans TC",sans-serif;letter-spacing:.02em;color:var(--ink);background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:0;padding:8px 0;min-height:44px;transition:border-color .2s}
+input:hover,select:hover,textarea:hover{border-bottom-color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom:2px solid var(--sea);padding-bottom:7px}
+textarea{resize:vertical;min-height:84px}
+::placeholder{color:color-mix(in srgb,var(--mid) 75%,transparent)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 12px) 55%,calc(100% - 7px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px}
+select option{color:#000}
+.chk{display:flex;gap:10px;align-items:center;font-weight:400;font-size:14.5px;margin:6px 0 0}
+.chk input{width:20px;height:20px;accent-color:var(--sea)}
+.ai{display:none;margin-top:8px;border:1px solid var(--sea);background:none;color:var(--sea);font-size:14px;font-weight:500;padding:6px 12px;min-height:38px}
+.ai.on{display:inline-flex}.ai:hover{background:var(--sea);color:var(--seaink)}.ai[disabled]{opacity:.55;cursor:wait}
+.rowc{padding:14px 0;display:grid;gap:4px;border-top:1px dashed var(--line)}
+.rowc:first-of-type{border-top:0}
+.rowc .rh{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--mid)}
+.rowc .x{margin-left:auto;border:0;background:none;color:var(--mid);height:32px;padding:0 6px;font-size:13px;text-decoration:underline}.rowc .x:hover{color:var(--warn)}
+.rowc textarea{min-height:52px}.rowc textarea.sm{min-height:44px}
+.add{display:block;width:100%;border:1px dashed color-mix(in srgb,var(--ink) 35%,transparent);background:none;min-height:48px;font-weight:700;margin-top:8px}.add:hover{border-style:solid}
+.right{position:sticky;top:76px;display:flex;flex-direction:column;gap:14px;padding-top:22px}
+@media(max-width:1040px){.right{position:static}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:1px solid var(--ink);background:none;font-weight:700;font-size:15px;padding:10px 20px;min-height:48px;transition:background .2s,color .2s}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--ink);color:var(--bg)}.btn.pri:hover{background:var(--sea);border-color:var(--sea);color:var(--seaink)}
+.btn.ghost{border:0;color:var(--mid);font-weight:500;text-decoration:underline;text-underline-offset:4px;padding:10px 6px}.btn.ghost:hover{background:none;color:var(--ink)}
+.msg{font-size:14px;color:var(--ok)}
+.check{border-left:3px solid var(--warn);padding:4px 0 4px 16px;font-size:14.5px;color:var(--ink)}
+.check b{display:block;color:var(--warn);margin-bottom:2px}.check ul{margin:0;padding-left:18px}.check li{margin:2px 0}
+.check button{border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:0}
+.check.ok{border-color:var(--ok)}.check.ok b{color:var(--ok)}
+.desk{background:var(--desk);padding:clamp(12px,2.6vw,36px);max-height:calc(100vh - 210px);overflow:auto}
+@media(max-width:1040px){.desk{max-height:none}}
+.foot{font-size:13px;color:var(--mid);margin:0;line-height:1.7}
+.mbar{display:none}
+@media(max-width:1040px){.mbar{display:flex;position:sticky;bottom:0;z-index:9;gap:10px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));margin:0 calc(-1*var(--pad));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}.mbar .btn{flex:1}}
+/* paper (document itself) */
+.paper{background:#fff;color:#000;width:min(794px,100%);margin:auto;padding:clamp(22px,6vw,68px) clamp(18px,6.5vw,72px);box-shadow:0 1px 2px #0002,0 12px 34px #0000001c;font:16px/1.75 "DFKai-SB","BiauKai","標楷體","Kaiti TC","Noto Serif TC",serif;letter-spacing:0;min-height:520px}
+.specbox .paper{width:794px;padding:68px 72px}
+.paper .t{text-align:center;font-weight:700;font-size:21px;margin:0 0 18px}
+.paper .t2{text-align:center;font-weight:700;font-size:19px;margin:-10px 0 18px}
+.paper .h{font-weight:700;font-size:17px;margin:18px 0 4px}
+.paper p{margin:0 0 6px}.paper .hang{padding-left:2em;text-indent:-2em}.paper .ind{text-indent:2em}
+.paper .c{text-align:center}.paper .g{color:#666}
+.paper .pb{border-top:1px dashed #aaa;margin:28px 0 20px;text-align:center;color:#999;font:12px "Noto Sans TC",sans-serif}
+.paper table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14.5px;line-height:1.55}
+.paper td{border:1px solid #000;padding:5px 7px;vertical-align:top;white-space:pre-wrap}
+.paper td.hd{background:#e6e6e6;text-align:center;font-weight:700}.paper td.b{font-weight:700}
+mark{background:#ffe066;color:#000}
+.specbox mark{background:none}
+@media(max-width:900px){.hero,.index{grid-template-columns:minmax(0,1fr)}.spec{display:none}.hero{align-items:start}}
+@media(max-width:600px){.steps{display:none}.row2{grid-template-columns:minmax(0,1fr)}.paper{font-size:15px}.name span{display:none}.sw{grid-column:1;grid-row:auto;justify-self:start}.arrow{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top"><div class="topin">
+  <img class="logo lg-b" alt="政大學生會 SA NCCU" src="data:image/webp;base64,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"><img class="logo lg-w" alt="政大學生會 SA NCCU" src="data:image/webp;base64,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">
+  <div class="name"><b>議會文件產生器</b><span>國立政治大學學生會 幹事會</span></div>
+  <ol class="steps" id="steps" aria-label="步驟"><li class="on">選文件</li><li>填內容</li><li>下載送出</li></ol>
+</div></header>
+
+<main id="main">
+<section class="wrap" id="pick">
+  <div class="hero">
+    <div>
+      <p class="kicker">國立政治大學學生會　幹事會</p>
+      <h1 id="h-pick" tabindex="-1">議會<br>文件</h1>
+    </div>
+    <div>
+      <p class="intro">提案單、咨文、工作報告，照學生議會公版排好。選一份文件、填內容，就能下載 Word，或直接貼進 Google 文件。</p>
+      <div class="resume" id="resume"></div>
+    </div>
+  </div>
+  <form class="ask" id="ask" onsubmit="return false">
+    <fieldset><legend>不確定用哪一份？議會要處理的是</legend>
+      <label class="qq"><input type="radio" name="q" value="personnel">一個人</label>
+      <label class="qq"><input type="radio" name="q" value="law">法規條文</label>
+      <label class="qq"><input type="radio" name="q" value="general">其他一件事</label>
+      <label class="qq"><input type="radio" name="q" value="letter">召開會議</label>
+      <label class="qq"><input type="radio" name="q" value="report">部門進度報告</label>
+    </fieldset>
+    <p class="answer" id="answer" aria-live="polite"></p>
+  </form>
+  <div class="index">
+    <ol class="list" id="cards"></ol>
+    <aside class="spec" aria-hidden="true">
+      <div class="specbox" id="specbox"><span class="vlabel" id="vlabel">一般提案</span><div class="paper" id="specpaper"></div></div>
+      <div class="speccap"><span id="speccap">樣張：一般提案</span><span>格式依議會公版</span></div>
+    </aside>
+  </div>
+  <div class="faq">
+    <h2>常見問題</h2>
+    <details><summary>一般提案、人事提案、法規提案怎麼分？</summary><p>看議會要決定的是什麼：一個人（誰當部長、會計長、評議委員）→ 人事提案；法規條文（改字、加條、訂新法）→ 法規提案；其他所有事（追認聲明、解凍預算、追加預算、增設部門）→ 一般提案。</p></details>
+    <details><summary>咨文和提案單差在哪？</summary><p>提案單是請議會「表決」某件事；咨文是會長用正式公文「請議會做某個動作」，最常見的是請議長召開臨時會（組織章程第二十條第二款）。開臨時會審預算時，咨文和預算案通常一起送。</p></details>
+    <details><summary>幹事會提法規案要連署嗎？</summary><p>不用議員連署，但要先經幹事會會議通過，並在程序暨法規委員會開會前提交（議事規則第七條）。議員提的法律案才需要 3 人共同提案或 3 人以上連署。</p></details>
+    <details><summary>次長要送人事提案嗎？</summary><p>一般不用：次長由部長報會長聘免，報議會備查。只有要超過常態人數增置次長時，才要經議會同意（組織章程第九條第三項、幹事會組織法第十七條）。</p></details>
+    <details><summary>預算書、決算書可以在這裡做嗎？</summary><p>不行。總預算書和決算書由會計單位用試算表彙整，請照財會的格式。這裡可以做預算解凍、追加預算、特別預算的「提案單」。</p></details>
+    <details><summary>填的內容會被存到哪裡？</summary><p>只存在你這台裝置的瀏覽器裡，方便下次繼續；學號不會存。不會上傳，也不會寄出。在共用電腦上用完可以按「清空」。</p></details>
+  </div>
+</section>
+
+<section class="wrap" id="edit" hidden>
+  <div class="ehead" id="sum"></div>
+  <div class="editor">
+    <div class="form" id="form"></div>
+    <div class="right" id="right">
+      <div class="bar">
+        <button class="btn pri" id="dl">下載 Word</button>
+        <button class="btn" id="cp">複製到 Google 文件</button>
+        <button class="btn ghost" id="rs">清空</button>
+        <span class="msg" id="msg" role="status"></span>
+      </div>
+      <div id="chk" aria-live="polite"></div>
+      <div class="desk" tabindex="0" role="region" aria-label="文件預覽，可捲動"><article class="paper" id="pv"></article></div>
+      <p class="foot">這裡只產生文件，不會寄出。送議會前請會長確認用字與立場，提案會列入議程並公開。格式依議會公版提案單、第23屆咨文與「［範本］部_一常工作報告」；條文以<a href="https://sc.video.nccu.edu.tw/km/1273">議會現行法規</a>為準。</p>
+    </div>
+  </div>
+  <div class="mbar"><button class="btn" id="mpv">看預覽</button><button class="btn pri" id="mdl">下載 Word</button></div>
+</section>
+</main>
+<datalist id="roles"><option value="學生會會長"><option value="學生會副會長"><option value="學生會○○部部長"><option value="學生議員"></datalist>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CN='〇一二三四五六七八九',UP='零壹貳參肆伍陸柒捌玖';
+const cn=n=>{n=+n;if(n<=10)return n==10?'十':CN[n];if(n<20)return '十'+CN[n%10];return CN[Math.floor(n/10)]+'十'+(n%10?CN[n%10]:'')};
+const up=n=>{n=+n;if(n<10)return UP[n];if(n==10)return '拾';if(n<20)return '拾'+UP[n%10];return UP[Math.floor(n/10)]+'拾'+(n%10?UP[n%10]:'')};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ymd=s=>{const [y,m,d]=(s||today()).split('-').map(Number);return {y,m,d}};
+const west=s=>{const {y,m,d}=ymd(s);return `西元 ${y} 年 ${m} 月 ${d} 日`};
+const roc=s=>{const {y,m,d}=ymd(s);return `${y-1911}/${m}/${d}`};
+const bigDate=s=>{const {y,m,d}=ymd(s);return [...String(y)].map(c=>CN[c]).join('　')+'　年　'+up(m)+'　月　'+up(d)+'　日'};
+const NUMS=['一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十'];
+const paras=t=>String(t||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+const isNum=s=>/^[一二三四五六七八九十]+、/.test(s);
+const numbered=(t,on)=>{const p=paras(t);if(!on||p.length<2||isNum(p[0]))return p;return p.map((s,i)=>(NUMS[i]||i+1)+'、'+s)};
+const lines=t=>paras(t).map(s=>s.replace(/^[\d一二三四五六七八九十]+[、.．]\s*/,''));
+const DEMO_P='學生會會長 ○○○',UNIT='單位提案免連署。';
+const NOTE='（本欄提案人請勿填寫，由程序暨法規委員會及相關審查委員會填寫）';
+
+const PRESETS={
+ 聲明追認:{subject:'擬請學生議會追認針對校園內外重大議題之聲明，提請討論。',reason:'依本會組織章程第十條之一：「遇校園內外重大議題，本會會長應發表聲明、製作問卷或舉辦公聽會及其餘適宜之處置。議會應於前項措施施行後十日內追認之。如議會不同意時，該措施應立即停止。」',body:'本聲明係因○○（事件經過），已引發校內外廣泛關注與討論。\n學生會作為校級學生自治組織，基於○○之責任，爰發布本聲明以表達立場。\n本會業已於○年○月○日發布公開聲明，為強化其代表性與正當性，爰提請學生議會追認之。\n本案所涉聲明全文，請參見附件。'},
+ 預算解凍:{subject:'擬請學生議會同意解凍第1類第○款第○科第○目「○○」預算（新臺幣○○元），請審議案。',reason:'第○屆第○期間總預算經學生議會審議，前揭科目經決議凍結，解凍條件為「○○」。爰依決議提出本案，說明執行規劃如下，敬請審議。',body:'活動與用途說明：○○\n經費明細：○○（附報價單）\n執行風險與配套：○○\n備案：○○'},
+ 追加預算:{subject:'擬請學生議會審議第○屆第○期間追加預算案，請審議案。',reason:'依《學生會預算法》，因增加計畫、重大事故致經費不足等情形，得由幹事會提出追加預算。本次追加原因如下，敬請審議。',body:'追加原因：○○\n追加科目與金額：第1類第○款第○科第○目「○○」，新臺幣○○元\n財源：○○\n詳細預算請見附件追加預算書。'},
+ 特別預算:{subject:'擬請學生議會審議「○○」特別預算案，請審議案。',reason:'因○○（重大政事或特殊支出），依《學生會預算法》提出特別預算，敬請審議。',body:'計畫內容：○○\n經費需求：新臺幣○○元，明細見附件特別預算書\n執行期程：○○'},
+ 增設政策部門:{subject:'擬請學生議會同意增設「○○部」為第○屆政策部門，請審議案。',reason:'依本會組織章程第九條第二項及幹事會組織法第七條第二項，會長得依政綱政見或實際需要，經學生議會同意後增設政策部門，其存續期間同會長任期。',body:'設立理由：○○\n部門職掌：○○\n預計人力與預算：○○'},
+ 其他:{subject:'',reason:'',body:''}
+};
+const POS={
+ 部長:{law:'本會組織章程第九條第四項及幹事會組織法第十六條第一項',dept:1,title:'部長'},
+ 會計長:{law:'本會會計單位組織法第三條第一項',dept:0,title:'會計長'},
+ 增置次長:{law:'本會組織章程第九條第三項及幹事會組織法第十七條第一項但書',dept:1,title:'次長'},
+ 機要人員:{law:'本會幹事會組織法第二十條第一項',dept:0,title:'機要人員'},
+ 評議委員:{law:'本會組織章程第二十六條',dept:0,title:'委員'},
+ 其他:{law:'',dept:1,title:''}
+};
+const LETTERS={
+ 召開臨時會審議預決算:{title:'咨請政大學生會學生議會召開臨時會咨文',body:'本會因故未能於學生議會第○屆第○會期第○次常會審議○○預算案及決算案。預決算關乎全校學生自治組織業務之運作，若延遲審議恐造成業務窒礙，並對第三人產生不利影響，爰依《國立政治大學學生會組織章程》第二十條第二款之規定，咨請貴議會於日內召開臨時會，針對前揭案件予以審議。\n另請議長衡酌是否徵得會眾同意採通訊會議或於假日時段召開，以便利審議。'},
+ 召開臨時會審議復議案:{title:'咨請政大學生會學生議會召開臨時會咨文',body:'學生議會第○屆第○會期第○次常會通過復議本會○○部之第1類第○款第○科第○目預算案（即「○○」，計新臺幣○○元）。○○（說明急迫性），故爰依《國立政治大學學生會組織章程》第二十條第二款之規定，咨請貴議會於日內召開臨時會，針對復議案予以審議。\n○○（幹事會已採取之說明或承諾）。亦請議長衡酌是否徵得會眾同意採通訊會議，以便利審議。'},
+ 其他:{title:'咨請政大學生會學生議會○○咨文',body:''}
+};
+const TYPES=[
+ {k:'general',g:'提案單',n:'一般提案',when:'請議會通過或追認一件「事」',ex:['重大議題聲明的追認（10 日內）','預算解凍、追加預算、特別預算','增設政策部門'],not:'要議會同意某個人任職，用人事提案；要改法規條文，用修正法規。',sub:Object.keys(PRESETS),subk:'preset',
+  def:()=>({preset:'其他',subject:'',cosign:UNIT,date:today(),reason:'',body:'',auto:true}),
+  demo:{proposer:DEMO_P,subject:'擬請學生議會同意解凍第1類第10款第6科第17目「留影區費用」預算（新臺幣20,000元），請審議案。',cosign:UNIT,reason:'第23屆第2期間總預算經學生議會審議，前揭科目經決議凍結，解凍條件為向議會報告並經同意。',body:'拍貼機出借費20,000元，含離校舞會專屬拍貼框200張。\n設置時間10:00至21:30。\n備案為拍立得或與攝影團隊合作。',auto:true}},
+ {k:'personnel',g:'提案單',n:'人事提案',when:'請議會同意「某個人」擔任職務',ex:['部長（會長提名，議會同意）','會計長、評議委員','機要人員、增置次長'],not:'一般次長只要報議會備查，不用提案。',sub:Object.keys(POS),subk:'pos',
+  def:()=>({pos:'部長',dept:'',title:'部長',name:'',major:'',sid:'',law:POS.部長.law,exp:'',plan:'',date:today(),subj:''}),
+  demo:{proposer:DEMO_P,pos:'部長',dept:'權益部',title:'部長',name:'王○○',major:'政治系三年級',law:POS.部長.law,exp:'第26屆權益部次長\n校務會議學生代表',plan:'推動選課制度改善\n建立權益議題月報'}},
+ {k:'amend',g:'附對照表',n:'修正法規',when:'修改「已經存在」的法規條文',ex:['某條改字、加「第四條之一」','部分條文或全文修正'],not:'沒有這部法規、要從頭訂，用新訂法規。',
+  def:()=>({by:'幹事會',law:'',scope:'指定條文',arts:'',cosign:UNIT,date:today(),reason:'',rows:[{a:'',b:'',c:''}]}),
+  demo:{proposer:DEMO_P,by:'幹事會',law:'學生會請款領款辦法',scope:'指定條文',arts:'四條之一',cosign:UNIT,reason:'將一般行政費不得核銷食品及飲料之慣例明文化，落實一般行政費之妥善運用。',rows:[{a:'第四條之一\n一般行政費禁止核銷食品及飲料類。',b:'（無）',c:'一、本條新增。\n二、明定一般行政費之核銷範圍。'}]}},
+ {k:'newlaw',g:'附條文表',n:'新訂法規',when:'制定一部「新的」法規或辦法',ex:['新的條例、辦法、規則'],not:'只是改現有法規，用修正法規。',
+  def:()=>({by:'幹事會',law:'',cosign:UNIT,date:today(),reason:'',rows:[{a:'',c:''}]}),
+  demo:{proposer:DEMO_P,by:'幹事會',law:'學生會○○辦法',cosign:UNIT,reason:'為○○，特制定本辦法。',rows:[{a:'第一條\n本辦法依○○訂定之。',c:'明定本辦法之法源依據。'},{a:'第二條\n本辦法適用於○○。',c:'明定適用範圍。'}]}},
+ {k:'letter',g:'會長',n:'咨文',when:'會長正式「請議會做某個動作」',ex:['常會來不及審預算，請開臨時會','復議案急需處理，請開臨時會'],not:'要議會表決的內容本身，另外用提案單送。',sub:Object.keys(LETTERS),subk:'preset',
+  def:()=>({preset:'召開臨時會審議預決算',title:LETTERS.召開臨時會審議預決算.title,no:'',seq:'1',body:LETTERS.召開臨時會審議預決算.body,to:'政大學生會學生議會',signer:'',date:today()}),
+  demo:{title:LETTERS.召開臨時會審議預決算.title,seq:'1',body:LETTERS.召開臨時會審議預決算.body,to:'政大學生會學生議會',signer:'○○○'}},
+ {k:'report',g:'常會前',n:'工作報告',when:'每次常會前，各部門報告進度',ex:['一常、二常、三常工作報告','已完成／進行中／準備開始'],not:'活動結束後的檢討書不是這張表。',
+  def:()=>({nth:'1',dept:'',head:'',date:today(),notes:'',rows:[{s:'done',time:'',item:'',desc:'',rev:''}]}),
+  demo:{nth:'2',dept:'權益部',head:'○○○',rows:[{s:'done',time:'9月',item:'共享傘系統引入校園',desc:'完成需求問卷分析，獲永續辦與總務處支持。',rev:''},{s:'doing',time:'10月',item:'雨傘除水器',desc:'需求表單完成，預計與圖書館討論。',rev:''},{s:'todo',time:'11月',item:'校內計程車',desc:'發放需求表單並於總務會議提出。',rev:''}]}}
+];
+const T=k=>TYPES.find(t=>t.k==k);
+const SECT={done:'一、已經完成的事項',doing:'二、進行中的事項',todo:'三、準備要開始的事項'};
+
+let cur=null,D={},sample=null,downloads=null,last=null;
+const KEY='nccusa-council-v3',GKEY='nccusa-council-me';
+let G={role:'學生會會長',name:''};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');D=o.D||{};last=o.last||null}catch(e){}
+try{Object.assign(G,JSON.parse(localStorage.getItem(GKEY)||'{}'))}catch(e){}
+for(const k in D)if(D[k])delete D[k].proposer;
+const saveG=()=>{try{localStorage.setItem(GKEY,JSON.stringify(G))}catch(e){}};
+const meText=()=>((G.role||'').trim()+' '+((G.name||'').trim()||'○○○')).trim();
+for(const t of TYPES)D[t.k]=Object.assign(t.def(),D[t.k]||{});
+D.personnel.sid='';
+const save=()=>{try{const c=JSON.parse(JSON.stringify(D));c.personnel.sid='';localStorage.setItem(KEY,JSON.stringify({D:c,last:cur||last}))}catch(e){}};
+
+/* ---------- 文件模型 ---------- */
+const P=(text,o={})=>({t:'p',text,...o});
+function proposal(kind,d,reason,body){
+ return [{t:'title',text:`國立政治大學學生會 學生議會提案單（${kind}）`},
+  {t:'h',text:'提案主旨'},P(d.subject),{t:'h',text:'提案人'},P(d.proposer||meText()),{t:'h',text:'連署人'},P(d.cosign||'○○'),
+  {t:'h',text:'提案日期'},P(west(d.date)),{t:'h',text:'提案緣由及說明'},...reason.map(s=>P(s,{hang:isNum(s)})),
+  {t:'h',text:'提案本文'},...body.map(s=>P(s,{hang:isNum(s)})),{t:'h',text:'委員會審查意見'},P(NOTE,{grey:1})];
+}
+function personnelSubject(d){
+ const n=d.name||'○○○',dp=d.dept||'○○部',tt=d.title||POS[d.pos].title||'○○';
+ const act={會計長:`同意任命${n}為本會會計長`,評議委員:`同意任命${n}為評議委員會${tt}`,增置次長:`同意${dp}增置次長一人，並由${n}擔任`,機要人員:`同意${n}擔任本會${tt}`}[d.pos]||`同意任命${n}為${dp}${tt}`;
+ return [d.subj||`擬請學生議會${act}，請審議案。`,act];
+}
+function build(k,d){
+ let B=[],name='';
+ if(k=='general'){
+  B=proposal('一般提案',{...d,subject:d.subject||'○○'},numbered(d.reason||'○○',d.auto),numbered(d.body||'○○',d.auto));
+  name='提案單_'+((d.subject||'一般提案').replace(/^擬請?(學生議會)?/,'').replace(/[，,].*$/,'').slice(0,28)||'一般提案');
+ }else if(k=='personnel'){
+  const [sub,act]=personnelSubject(d),ex=lines(d.exp),pl=lines(d.plan);
+  B=proposal('人事提案',{...d,subject:sub,cosign:UNIT},[`依據${d.law||'本會○○法第○條'}規定，擬請學生議會審議。`],
+   [`擬請學生議會${act}，敬請貴會審議。`,'茲附被提名人經歷如下：',`姓名：${d.name||'○○○'}`,`系級：${d.major||'○○'}`,`學號：${d.sid||'○○○○○○○○○'}`,'個人經歷：',...(ex.length?ex:['○○']).map((s,i)=>`${i+1}、${s}`),(POS[d.pos].dept?'部門規劃：':'職務規劃：'),...(pl.length?pl:['○○']).map((s,i)=>`${i+1}、${s}`)]);
+  name='提案單_人事_'+(d.name||'')+(POS[d.pos].dept?(d.dept||''):'')+(d.title||d.pos);
+ }else if(k=='amend'){
+  const L=d.law||'○○',ar=(d.arts||'○').replace(/^第/,'').replace(/條$/,''),art='第'+ar+(/之[一二三四五六七八九十]+$/.test(ar)?'':'條');
+  const sub={指定條文:`擬修正「${L}」${art}條文，請審議案。`,部分條文:`擬修正「${L}」部分條文，請審議案。`,全文:`擬修正「${L}」，請審議案。`}[d.scope];
+  const tt={指定條文:`「${L}」${art}條文修正草案`,部分條文:`「${L}」部分條文修正草案`,全文:`「${L}」修正草案`}[d.scope];
+  B=proposal('法規提案',{...d,subject:sub},numbered(d.reason||'○○',true),[`請見附表「${L}」（修正草案）。`]);
+  B.push({t:'break'},{t:'title',text:tt},{t:'table',w:[36,36,28],rows:[[{text:'修正條文',hd:1},{text:'現行條文',hd:1},{text:'說明',hd:1}],...d.rows.map(r=>[{text:r.a},{text:r.b},{text:r.c}])]});
+  name='提案單_修正'+L;
+ }else if(k=='newlaw'){
+  const L=d.law||'○○';
+  B=proposal('法規提案',{...d,subject:`擬制定「${L}」（草案），請審議案。`},numbered(d.reason||'○○',true),[`請見附表「${L}」（草案）。`]);
+  B.push({t:'break'},{t:'title',text:`「${L}」草案`},{t:'table',w:[60,40],rows:[[{text:'條文',hd:1},{text:'說明',hd:1}],...d.rows.map(r=>[{text:r.a},{text:r.c}])]});
+  name='提案單_制定'+L;
+ }else if(k=='letter'){
+  const {y,m,d:dd}=ymd(d.date);
+  const no=d.no||`${y}${String(m).padStart(2,'0')}${String(dd).padStart(2,'0')}${d.seq||1}`;
+  B=[{t:'title',text:d.title||'○○咨文'},P(`政會字第 ${no} 號`,{center:1}),...paras(d.body||'○○').map(s=>P(s,{ind:1})),
+   P('此咨',{ind:1}),P(d.to||'政大學生會學生議會'),P(''),P('政大學生會 會長',{bold:1,center:1}),P(d.signer||G.name||'○○○',{center:1}),P(bigDate(d.date),{bold:1,center:1})];
+  name='咨文_'+no;
+ }else if(k=='report'){
+  const rows=[[{text:'部門：'+(d.dept||'○○部'),span:4}],[{text:'部長：'+(d.head||'○○○'),span:4}],[{text:'填寫日期：'+roc(d.date),span:4}],
+   [{text:'時間',hd:1},{text:'工作項目',hd:1},{text:'執行情形說明',hd:1},{text:'檢討與建議',hd:1}]];
+  for(const s of ['done','doing','todo']){rows.push([{text:SECT[s],span:4,b:1}]);for(const r of d.rows.filter(r=>r.s==s))rows.push([{text:r.time,c:1},{text:r.item},{text:r.desc},{text:r.rev}])}
+  B=[{t:'title',text:'國立政治大學學生會'},{t:'title2',text:`幹事會第　${cn(d.nth)}　次工作報告`},{t:'table',w:[11,22,45,22],rows},
+   P('註：'),P('※本表格不敷使用時，可自行增加。'),P('※內容請盡量簡潔清楚，務使學生議員能即時掌握各部工作狀況。'),P('※本表格自十三屆二會期開始成為會議公版格式項目，請學生議會秘書處於寄發會議通知時一併寄付各部部長與學生會長。'),P('※若工作項目為文件檔案編寫等文書工作，可條列檔案名稱。如：撰寫〈五月份會長月報〉，可直接條列。')];
+  name=`${d.dept||'部門'}_${cn(d.nth)}常工作報告`;
+ }
+ return {B,name:name.replace(/[\\/:*?"<>|]/g,'').slice(0,60)};
+}
+
+/* ---------- 預覽 / HTML ---------- */
+const hl=s=>esc(s).replace(/(○+|OO+|ＯＯ+)/g,'<mark>$1</mark>');
+function toHTML(B,inline){
+ const st=inline?{p:'margin:0 0 6px;font-family:標楷體,DFKai-SB,serif;font-size:12pt;',td:'border:1px solid #000;padding:4px 6px;vertical-align:top;font-family:標楷體,DFKai-SB,serif;font-size:11pt;'}:{p:'',td:''};
+ const f=inline?esc:hl;
+ return B.map(b=>{
+  if(b.t=='title')return `<p class="t" style="${inline?'text-align:center;font-weight:bold;font-size:16pt;font-family:標楷體,serif;':''}">${f(b.text)}</p>`;
+  if(b.t=='title2')return `<p class="t2" style="${inline?'text-align:center;font-weight:bold;font-size:14pt;font-family:標楷體,serif;':''}">${f(b.text)}</p>`;
+  if(b.t=='h')return `<p class="h" style="${inline?st.p+'font-weight:bold;font-size:14pt;margin-top:12px;':''}">${f(b.text)}</p>`;
+  if(b.t=='break')return inline?'<br style="page-break-before:always">':'<div class="pb">— 附表（新的一頁）—</div>';
+  if(b.t=='table')return `<table style="${inline?'border-collapse:collapse;width:100%;':''}">${b.rows.map(r=>'<tr>'+r.map((c,i)=>`<td${c.span?` colspan="${c.span}"`:''} class="${c.hd?'hd':''}${c.b?' b':''}" style="${inline?st.td+(c.hd?'background:#e6e6e6;text-align:center;font-weight:bold;':'')+(c.b?'font-weight:bold;':'')+(c.span?'':'width:'+b.w[i]+'%;'):(c.span?'':'width:'+b.w[i]+'%')}">${f(c.text)||'&nbsp;'}</td>`).join('')+'</tr>').join('')}</table>`;
+  const cls=[b.hang&&'hang',b.ind&&'ind',b.center&&'c',b.grey&&'g'].filter(Boolean).join(' ');
+  const s=inline?st.p+(b.center?'text-align:center;':'')+(b.ind?'text-indent:2em;':'')+(b.hang?'padding-left:2em;text-indent:-2em;':'')+(b.bold?'font-weight:bold;':'')+(b.grey?'color:#666;':''):'';
+  return `<p class="${cls}" style="${s}${!inline&&b.bold?'font-weight:700':''}">${f(b.text)||'&nbsp;'}</p>`;
+ }).join('');
+}
+const plain=B=>B.map(b=>b.t=='table'?b.rows.map(r=>r.map(c=>c.text).join('\t')).join('\n'):b.t=='break'?'\n':b.t=='h'?'\n# '+b.text:b.text).join('\n');
+
+
+
+/* ---------- 檢查（含類型提醒） ---------- */
+function checks(B){
+ const d=D[cur],out=[],txt=plain(B),n=(txt.match(/○+|OO+/g)||[]).length;
+ if(cur=='general'){
+  const s=(d.subject||'')+(d.body||'');
+  if(/任命|擔任.{0,6}(部長|會計長|委員|次長)/.test(s))out.push(['內容是請議會同意某個人任職，應該用人事提案。','personnel']);
+  else if(/修正「|條文修正/.test(s))out.push(['內容是改法規條文，應該用修正法規（要附對照表）。','amend']);
+  else if(/制定「/.test(s))out.push(['內容是訂新法規，應該用新訂法規。','newlaw']);
+  else if(/召開臨時會/.test(s))out.push(['請議長召開臨時會用咨文。','letter']);
+  if(d.preset=='聲明追認')out.push(['聲明追認要在聲明施行後 10 日內送議會（組織章程第十條之一第二項）。']);
+  if(d.cosign.trim()!=UNIT&&!d.cosign.trim())out.push(['議員提案要 2 人以上連署（議事規則第七條之一）；幹事會以單位提案，連署欄寫「單位提案免連署。」']);
+ }
+ if(n)out.push([`還有 ${n} 處 ○○ 沒填（預覽中以黃色標出）。`]);
+ if(cur=='personnel'&&!/^學生會會長/.test((G.role||'').trim()))out.push(['人事案由會長提名（組織章程第九條第四項），提案人職稱請寫「學生會會長」。']);
+ if(cur=='personnel'){if(!d.law)out.push(['「法源依據」還沒填。']);if(d.pos=='增置次長')out.push(['一般次長只要報議會備查；只有超過常態人數才需要這份提案。']);if(!d.sid)out.push(['學號還沒填（被提名人經歷要列學號）。'])}
+ if(cur=='amend'||cur=='newlaw'){
+  if(d.by=='幹事會')out.push(['幹事會的法規案要先經幹事會會議通過，並在程序暨法規委員會開會前提交（議事規則第七條）。']);
+  else{const k=(d.cosign||'').split(/[、,，\s]+/).filter(Boolean).length;if(k<3)out.push(['議員提的法律案要 3 人共同提案或 3 人以上連署（議事規則第七條），連署人用「、」分隔。'])}
+  if(!d.rows.some(r=>r.a.trim()))out.push(['附表還沒有條文。']);
+ }
+ if(cur=='report'&&!d.rows.some(r=>r.item.trim()))out.push(['表格還沒有工作項目。']);
+ return out;
+}
+
+/* ---------- 表單 ---------- */
+const AIF={reason:'提案緣由及說明',body:'提案本文',exp:'個人經歷',plan:'部門規劃'};
+const PH={subject:'例：擬請學生議會同意解凍第1類第10款第6科第17目「留影區費用」預算（新臺幣20,000元），請審議案。',reason:'例：依本會組織章程第○條……爰提出本案，敬請審議。',body:'一行寫一點，會自動加上「一、二、三、」',dept:'例：權益部',name:'例：王小明',major:'例：政治系三年級',exp:'一行一項，例：第26屆權益部次長',plan:'一行一項，例：推動選課制度改善',law:'例：學生會請款領款辦法',arts:'例：三、五及七',cosign:'用「、」分隔',head:'部長姓名',notes:'例：9/15 和總務處開會談共享傘，總務處支持，10月邀廠商會勘'};
+const F={
+ general:[['grp','主旨',[['area','subject','提案主旨',2,'一句話，結尾用「請審議案。」或「提請討論。」']]],
+  ['grp','內容',[['area','reason','提案緣由及說明',3,'為什麼要提、依據哪條法規'],['area','body','提案本文',5,'具體內容與執行方式'],['chk','auto','自動加上「一、二、三、」編號']]],
+  ['grp','提案人',[['row',['grole'],['gname']],['date','date','提案日期'],['text','cosign','連署人','幹事會提案寫「單位提案免連署。」']]]],
+ personnel:[['grp','被提名人',[['row',['text','name','姓名'],['text','title','職稱']],['text','dept','部門'],['row',['text','major','系級'],['text','sid','學號','不會存在瀏覽器裡']]]],
+  ['grp','內容',[['text','law','法源依據','選職位會自動帶入，可修改'],['area','exp','個人經歷',3],['area','plan','部門規劃',3],['text','subj','主旨','自動產生；要改再填']]],
+  ['grp','提案人',[['row',['grole'],['gname']],['date','date','提案日期']]]],
+ amend:[['grp','法規',[['sel','by','提案單位',['幹事會','學生議員']],['text','law','法規名稱','不用加引號'],['row',['sel','scope','修正範圍',['指定條文','部分條文','全文']],['text','arts','條號','例：三、五及七；新增條文寫「四條之一」']]]],
+  ['grp','內容',[['area','reason','提案緣由及說明',4,'草案總說明：理由、法源']]],
+  ['grp','條文對照表',[['rows',[['a','修正條文'],['b','現行條文'],['c','說明']]]]],
+  ['grp','提案人',[['row',['grole'],['gname']],['date','date','提案日期'],['text','cosign','連署人']]]],
+ newlaw:[['grp','法規',[['sel','by','提案單位',['幹事會','學生議員']],['text','law','法規名稱']]],['grp','內容',[['area','reason','提案緣由及說明',4,'草案總說明：理由、法源']]],
+  ['grp','條文',[['rows',[['a','條文'],['c','說明']]]]],['grp','提案人',[['row',['grole'],['gname']],['date','date','提案日期'],['text','cosign','連署人']]]],
+ letter:[['grp','咨文',[['text','title','標題'],['area','body','內文',8,'一段一行']]],
+  ['grp','字號與署名',[['row',['date','date','日期'],['text','seq','當日第幾號']],['text','no','字號','留空就依日期自動編'],['row',['text','to','受文'],['text','signer','會長姓名','留空就用「提案人姓名」']]]]],
+ report:[['grp','基本資料',[['row',['sel','nth','第幾次常會',['1','2','3','4','5','6']],['date','date','填寫日期']],['row',['text','dept','部門'],['text','head','部長']]]],
+  ['ainotes'],
+  ['grp','工作項目',[['rows',[['s','分類'],['time','時間'],['item','工作項目'],['desc','執行情形說明'],['rev','檢討與建議']]]]]]
+};
+function field(f){
+ const [ty,k,lab,x,hint]=f,d=D[cur];
+ if(ty=='grp')return `<div class="grp"><h2>${k}</h2>${lab.map(field).join('')}</div>`;
+ if(ty=='row')return `<div class="row2">${field(f[1])}${field(f[2])}</div>`;
+ if(ty=='ainotes')return `<div class="grp aionly"><h2>隨手筆記</h2><div class="fld"><label for="f_notes">貼上 LINE／Discord 的進度紀錄<span class="hint">AI 會整理成下面的表格列，再逐列確認</span></label><textarea id="f_notes" data-k="notes" rows="4" placeholder="${esc(PH.notes)}">${esc(d.notes)}</textarea><button class="ai" data-ai="table">AI 整理成表格</button></div></div>`;
+ if(ty=='grole')return `<div class="fld"><label for="g_role">提案人職稱<span class="hint">可直接改，例：權益部部長</span></label><input id="g_role" data-g="role" list="roles" value="${esc(G.role)}"></div>`;
+ if(ty=='gname')return `<div class="fld"><label for="g_name">提案人姓名<span class="hint">填一次，所有文件共用</span></label><input id="g_name" data-g="name" value="${esc(G.name)}" placeholder="例：王小明" autocomplete="name"></div>`;
+ const v=esc(d[k]),H=hint||(ty=='text'||ty=='date'||ty=='sel'?x:''),hh=H&&typeof H=='string'?`<span class="hint">${esc(H)}</span>`:'',ph=PH[k]?` placeholder="${esc(PH[k])}"`:'';
+ if(ty=='text')return `<div class="fld"><label for="f_${k}">${lab}${hh}</label><input id="f_${k}" data-k="${k}" value="${v}"${ph}${k=='sid'?' inputmode="numeric" autocomplete="off"':''}></div>`;
+ if(ty=='date')return `<div class="fld"><label for="f_${k}">${lab}</label><input type="date" id="f_${k}" data-k="${k}" value="${v}"></div>`;
+ if(ty=='sel')return `<div class="fld"><label for="f_${k}">${lab}</label><select id="f_${k}" data-k="${k}">${x.map(o=>`<option${o==d[k]?' selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
+ if(ty=='chk')return `<div class="fld"><label class="chk"><input type="checkbox" data-k="${k}"${d[k]?' checked':''}>${lab}</label></div>`;
+ if(ty=='area')return `<div class="fld"><label for="f_${k}">${lab}${hh}</label><textarea id="f_${k}" data-k="${k}" rows="${x}"${ph}>${v}</textarea>${AIF[k]?`<button class="ai" data-ai="${k}">AI 改成正式公文語氣</button>`:''}</div>`;
+ if(ty=='rows'){const cols=k;return d.rows.map((r,i)=>`<div class="rowc"><div class="rh">第 ${i+1} 列${d.rows.length>1?`<button class="x" data-del="${i}" aria-label="刪除第 ${i+1} 列">刪除</button>`:''}</div>${cols.map(([c,cl])=>c=='s'?`<select data-row="${i}" data-c="s" aria-label="第 ${i+1} 列分類">${Object.entries(SECT).map(([a,b])=>`<option value="${a}"${r.s==a?' selected':''}>${b.slice(2)}</option>`).join('')}</select>`:`<textarea class="${c=='time'?'sm':''}" data-row="${i}" data-c="${c}" placeholder="${cl}${c=='time'?'（例：9月、10/15）':''}" aria-label="第 ${i+1} 列${cl}">${esc(r[c])}</textarea>`).join('')}</div>`).join('')+`<button class="add" id="addrow">＋ 新增一列</button>`}
+ return '';
+}
+
+/* ---------- 畫面 ---------- */
+const paperOf=(k,d)=>toHTML(build(k,d).B,false);
+let specK='general';
+function showSpec(k){
+ if(!$('#specpaper')||k==specK&&$('#specpaper').innerHTML)return;specK=k;const t=T(k),p=$('#specpaper');
+ p.classList.add('fade');setTimeout(()=>{p.innerHTML=paperOf(k,{...t.def(),...t.demo});$('#vlabel').textContent=t.n;$('#speccap').textContent='樣張：'+t.n;p.classList.remove('fade')},140);
+}
+function fitSpec(){const b=$('#specbox');if(b&&b.clientWidth)b.style.setProperty('--sc',Math.min(.62,(b.clientWidth*.78)/794).toFixed(3))}
+function renderPick(){
+ $('#cards').innerHTML=TYPES.map(t=>`<li class="row" data-card="${t.k}"><button class="nm" data-open="${t.k}">${t.n}<small>${t.g}</small></button><span class="arrow" aria-hidden="true">→</span><p class="when">${t.when}。${t.ex.join('、')}。</p>${t.sub?`<div class="subs" aria-label="${t.n}的常用情況">${t.sub.map(s=>`<button data-open="${t.k}" data-sub="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}</li>`).join('');
+ const p=$('#specpaper');if(!p.innerHTML){const t=T(specK);p.innerHTML=paperOf(specK,{...t.def(),...t.demo})}
+ fitSpec();
+ $('#resume').innerHTML=last&&T(last)?`上次在做「${T(last).n}」，<button data-open="${last}" data-keep="1">繼續編輯</button>`:'';
+}
+new ResizeObserver(fitSpec).observe(document.getElementById('specbox'));
+function renderSum(){
+ const t=T(cur),d=D[cur],sub=t.subk?d[t.subk]:'';
+ $('#sum').innerHTML=`<button class="back" id="back">← 所有文件</button><h1 class="st" tabindex="-1">${t.n}${sub&&sub!='其他'?`<span class="tag">${esc(sub)}</span>`:''}</h1><p class="sp">用在：${t.when}。${esc(t.not)}</p><button class="sw" id="sw">換一種文件</button>`;
+}
+function renderForm(){
+ const t=T(cur);
+ $('#form').innerHTML=(t.sub?`<div class="grp"><h2>${cur=='personnel'?'職位':'情況'}</h2><div class="fld"><label for="f_${t.subk}">${cur=='personnel'?'要任命的職位':'選最接近的情況'}<span class="hint">${cur=='personnel'?'會自動帶入法源和主旨':'會帶入建議文字，未填處以 ○○ 標示'}</span></label><select id="f_${t.subk}" data-k="${t.subk}">${t.sub.map(o=>`<option${o==D[cur][t.subk]?' selected':''}>${esc(o)}</option>`).join('')}</select></div></div>`:'')+F[cur].map(field).join('');
+ if(cur=='personnel')$('#f_dept').closest('.fld').hidden=!POS[D.personnel.pos].dept;
+ $$('.ai').forEach(b=>b.classList.toggle('on',!!sample));
+ $$('.aionly').forEach(b=>b.hidden=!sample);
+}
+function render(){
+ const {B}=build(cur,D[cur]);$('#pv').innerHTML=toHTML(B,false);
+ const c=checks(B);
+ $('#chk').innerHTML=c.length?`<div class="check"><b>送出前還要處理</b><ul>${c.map(([s,sw])=>`<li>${esc(s)}${sw?` <button data-switch="${sw}">改用${T(sw).n}</button>`:''}</li>`).join('')}</ul></div>`:'<div class="check ok"><b>格式都齊了</b>下載後請會長確認內容，再送議會。</div>';
+ save();
+}
+function applySub(k,v){
+ const d=D[k];
+ if(k=='general'){d.preset=v;Object.assign(d,PRESETS[v])}
+ else if(k=='letter'){d.preset=v;Object.assign(d,LETTERS[v])}
+ else if(k=='personnel'){d.pos=v;d.law=POS[v].law;d.title=POS[v].title;d.subj=''}
+}
+function setStep(i){document.body.classList.toggle('onpick',i==0);$$('#steps li').forEach((s,j)=>{s.classList.toggle('on',j==i);s.classList.toggle('done',j<i)})}
+function open(k,sub,keep){
+ cur=k;if(sub!=null&&!keep)applySub(k,sub);
+ $('#pick').hidden=true;$('#edit').hidden=false;setStep(1);
+ renderSum();renderForm();render();scrollTo(0,0);
+ $('#sum .st').focus({preventScroll:true});
+}
+function home(){if(cur)last=cur;save();cur=null;$('#edit').hidden=true;$('#pick').hidden=false;setStep(0);renderPick();applyAsk();scrollTo(0,0);$('#h-pick').focus({preventScroll:true})}
+const msg=s=>{$('#msg').textContent=s;clearTimeout(msg.t);msg.t=setTimeout(()=>$('#msg').textContent='',6000)};
+
+/* 引導問題 */
+const ASK={personnel:{k:['personnel'],t:'用「人事提案」，再選職位。'},law:{k:['amend','newlaw'],t:'法規已經存在就用「修正法規」，要訂新的就用「新訂法規」。'},general:{k:['general'],t:'用「一般提案」，再選最接近的情況。'},letter:{k:['letter'],t:'用「咨文」，選「召開臨時會」。要審的預算或議案另外附上。'},report:{k:['report'],t:'用「工作報告」，照公版填三個區塊。'}};
+function applyAsk(){
+ const v=($('#ask input:checked')||{}).value,a=ASK[v];
+ $$('.row').forEach(c=>{c.classList.toggle('dim',!!a&&!a.k.includes(c.dataset.card));c.classList.toggle('hit',!!a&&a.k.includes(c.dataset.card))});
+ $('#answer').innerHTML=a?`<b>建議：</b>${esc(a.t)}　${a.k.length==1&&!T(a.k[0]).sub?`<button data-open="${a.k[0]}">直接開始</button>　`:''}<button id="clr">全部顯示</button>`:'';
+ if(a)showSpec(a.k[0]);
+}
+$('#ask').addEventListener('change',()=>{applyAsk()});
+$('#pick').addEventListener('click',e=>{
+ if(e.target.id=='clr'){$$('#ask input').forEach(i=>i.checked=false);applyAsk();return}
+ 
+ const b=e.target.closest('[data-open]');if(b)open(b.dataset.open,b.dataset.sub??null,b.dataset.keep)});
+$('#sum').addEventListener('click',e=>{if(e.target.id=='sw'||e.target.id=='back')home()});
+$('#cards').addEventListener('mouseover',e=>{const r=e.target.closest('.row');if(r)showSpec(r.dataset.card)});
+$('#cards').addEventListener('focusin',e=>{const r=e.target.closest('.row');if(r)showSpec(r.dataset.card)});
+$('#chk').addEventListener('click',e=>{const k=e.target.dataset.switch;if(k){open(k,null);msg('已切換，原本的草稿還在。')}});
+$('#form').addEventListener('input',e=>{
+ const el=e.target,d=D[cur];
+ if(el.dataset.g){G[el.dataset.g]=el.value;saveG();render();return}
+ if(el.dataset.row!=null){d.rows[+el.dataset.row][el.dataset.c]=el.value;render();return}
+ const k=el.dataset.k;if(!k)return;
+ d[k]=el.type=='checkbox'?el.checked:el.value;
+ if(k==T(cur).subk){applySub(cur,el.value);renderSum();renderForm()}
+ if(k=='by'){d.cosign=el.value=='幹事會'?UNIT:'';renderForm()}
+ render();
+});
+$('#form').addEventListener('click',async e=>{
+ const d=D[cur];
+ if(e.target.id=='addrow'){d.rows.push(cur=='report'?{s:(d.rows.at(-1)||{}).s||'done',time:'',item:'',desc:'',rev:''}:{a:'',b:'',c:''});renderForm();render();const ts=$$('.rowc');ts.at(-1).querySelector('textarea').focus();return}
+ const del=e.target.closest('[data-del]');if(del){d.rows.splice(+del.dataset.del,1);renderForm();render();msg('已刪除一列。');return}
+ const k=e.target.dataset.ai;if(k&&sample)await runAI(k,e.target);
+});
+$('#rs').addEventListener('click',()=>{const b=$('#rs');if(b.dataset.arm){D[cur]=T(cur).def();delete b.dataset.arm;b.textContent='清空';renderSum();renderForm();render();msg('已清空這份文件。')}else{b.dataset.arm=1;b.textContent='再按一次確認清空';setTimeout(()=>{delete b.dataset.arm;b.textContent='清空'},3000)}});
+$('#mpv').addEventListener('click',()=>$('#right').scrollIntoView({behavior:'smooth'}));
+$('#mdl').addEventListener('click',()=>$('#dl').click());
+
+/* ---------- AI（只在 Claude 版） ---------- */
+async function runAI(k,btn){
+ const d=D[cur];btn.disabled=true;const old=btn.textContent;btn.textContent='撰寫中…';
+ const ctx=`文件種類：${T(cur).n}\n主旨：${d.subject||d.law||d.title||''}`;
+ try{
+  if(k=='table'){
+   const r=await sample.json(`你是國立政治大學學生會幹事會的秘書。把下面某部門的進度筆記整理成送學生議會的「幹事會工作報告」表格列。規則：繁體中文、台灣學生自治公文語氣、簡潔；只用筆記裡有的事實，不新增；時間寫成「9月」「8~9月」「10/15」這類短格式；分類 s 只能是 done（已完成）、doing（進行中）、todo（準備開始）；檢討與建議沒有就留空字串。只回 JSON：{"rows":[{"s":"","time":"","item":"","desc":"","rev":""}]}\n\n筆記：\n${d.notes}`,{modelTier:'default'});
+   const rows=(r&&r.rows||[]).filter(x=>x&&x.item).map(x=>({s:SECT[x.s]?x.s:'done',time:String(x.time||''),item:String(x.item||''),desc:String(x.desc||''),rev:String(x.rev||'')}));
+   d.rows=d.rows.filter(r=>r.item.trim()||r.desc.trim()).concat(rows);if(!d.rows.length)d.rows=[{s:'done',time:'',item:'',desc:'',rev:''}];
+   msg(`已加入 ${rows.length} 列，請逐列確認。`);
+  }else{
+   const r=await sample(`你是國立政治大學學生會幹事會的公文助理。把使用者的草稿改寫成送「學生議會」的正式文字，欄位是「${AIF[k]}」。規則：繁體中文、台灣學生自治公文語氣（用「本會」「爰」「敬請」「擬請」等，但不要堆砌）；保留所有事實、數字、日期，不新增草稿沒有的事實；缺少的資訊用「○○」留空；一點一行，不要加編號、不要加標題、不要加說明文字，只輸出改寫後的內文。\n\n${ctx}\n\n草稿：\n${d[k]}`,{modelTier:'default'});
+   if(r&&r.text)d[k]=r.text.trim().replace(/^[一二三四五六七八九十]+、/gm,'');
+   msg('已改寫，請確認內容正確。');
+  }
+  renderForm();render();
+ }catch(err){msg(err&&err.code=='rate_limited'?'AI 忙碌中，稍後再試。':'AI 這次沒有成功。');if(err&&err.code=='not_granted'){sample=null;renderForm()}}
+ btn.disabled=false;btn.textContent=old;
+}
+
+/* ---------- DOCX ---------- */
+const xe=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RF='<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="標楷體" w:cs="Times New Roman"/>';
+const run=(t,o={})=>`<w:r><w:rPr>${RF}${o.b?'<w:b/>':''}${o.color?`<w:color w:val="${o.color}"/>`:''}<w:sz w:val="${o.sz||24}"/><w:szCs w:val="${o.sz||24}"/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r>`;
+const para=(t,o={})=>`<w:p><w:pPr><w:spacing w:before="${o.before||0}" w:after="${o.after??80}" w:line="360" w:lineRule="auto"/>${o.jc?`<w:jc w:val="${o.jc}"/>`:''}${o.hang?'<w:ind w:left="480" w:hanging="480"/>':o.ind?'<w:ind w:firstLine="480"/>':''}${o.pb?'<w:pageBreakBefore/>':''}</w:pPr>${String(t).split('\n').map((s,i)=>(i?'<w:r><w:br/></w:r>':'')+run(s,o)).join('')}</w:p>`;
+function docXML(B){
+ const W=9638;let body='',pb=false;
+ for(const b of B){
+  if(b.t=='break'){pb=true;continue}
+  if(b.t=='title'){body+=para(b.text,{b:1,sz:32,jc:'center',after:240,pb});pb=false}
+  else if(b.t=='title2')body+=para(b.text,{b:1,sz:28,jc:'center',after:240});
+  else if(b.t=='h')body+=para(b.text,{b:1,sz:28,before:200,after:60});
+  else if(b.t=='p')body+=para(b.text,{b:b.bold,jc:b.center?'center':null,hang:b.hang,ind:b.ind,color:b.grey?'666666':null});
+  else if(b.t=='table'){
+   const g=b.w.map(x=>Math.round(W*x/100));
+   body+=`<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="4" w:space="0" w:color="000000"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${g.map(x=>`<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>`;
+   for(const r of b.rows){body+='<w:tr>';let col=0;for(const c of r){const sp=c.span||1,w=g.slice(col,col+sp).reduce((a,x)=>a+x,0);col+=sp;
+    body+=`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${sp>1?`<w:gridSpan w:val="${sp}"/>`:''}${c.hd?'<w:shd w:val="clear" w:color="auto" w:fill="E6E6E6"/>':''}</w:tcPr>${(String(c.text||'').split('\n')).map(s=>para(s,{b:c.hd||c.b,sz:22,jc:c.hd||c.c?'center':null,after:0})).join('')}</w:tc>`}
+    body+='</w:tr>'}
+   body+='</w:tbl>'+para('',{after:0});
+  }
+ }
+ return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=~0;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (~c)>>>0};
+function zip(files){
+ const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+ for(const [name,str] of files){
+  const n=enc.encode(name),d=enc.encode(str),c=crc32(d);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,n.length,true);h.setUint16(28,0,true);
+  parts.push(h.buffer,n,d);
+  const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint16(10,0,true);e.setUint16(12,0,true);e.setUint16(14,0x21,true);e.setUint32(16,c,true);e.setUint32(20,d.length,true);e.setUint32(24,d.length,true);e.setUint16(28,n.length,true);e.setUint32(42,off,true);
+  cd.push(e.buffer,n);off+=30+n.length+d.length;
+ }
+ const cs=cd.reduce((a,x)=>a+(x.byteLength??x.length),0),end=new DataView(new ArrayBuffer(22));
+ end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cs,true);end.setUint32(16,off,true);
+ return new Blob([...parts,...cd,end.buffer],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+function makeDocx(B){
+ return zip([
+  ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+  ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+  ['word/document.xml',docXML(B)]
+ ]);
+}
+
+
+$('#dl').addEventListener('click',async()=>{
+ const {B,name}=build(cur,D[cur]),blob=makeDocx(B),fn=name+'.docx';
+ setStep(2);
+ if(downloads){try{await downloads.save({filename:fn,data:blob});msg('已下載：'+fn)}catch(e){msg(e&&e.code=='declined'?'已取消下載。':'這個畫面無法下載，請改用「複製到 Google 文件」。')}}
+ else if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg('已下載：'+fn)}
+ else msg('這個畫面無法下載，請改用「複製到 Google 文件」。');
+});
+$('#cp').addEventListener('click',async()=>{
+ const {B}=build(cur,D[cur]),html=toHTML(B,true),txt=plain(B);
+ try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([txt],{type:'text/plain'})})]);msg('已複製，到 Google 文件按 Ctrl+V 貼上。')}
+ catch(e){try{await navigator.clipboard.writeText(txt);msg('已複製純文字。')}catch(e2){msg('無法複製，請用「下載 Word」。')}}
+});
+
+renderPick();setStep(0);
+if(window.claude&&claude.use){
+ claude.use('sample').then(s=>{sample=s;if(s&&cur)renderForm()}).catch(()=>{});
+ claude.use('downloads').then(x=>{downloads=x}).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
