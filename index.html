@@ -13,11 +13,10 @@
    PICTURE: 右側大張 A4 樣張，跟著你指到的文件即時換；直排明體標籤（參考庫：nanameue、國家兩廳院直排標題）
    COLOUR and TYPE: 白紙、墨黑、學生會 logo 浪花的海藍 #1F4E5A 只當重點；標題 Noto Serif TC 900，內文 Noto Sans TC 行高 1.8（參考庫：Stanford、報導者、ほぼ日）
    LAYOUT: 大標→一句話問題→目錄＋樣張；填寫頁左欄底線式欄位、右欄樣張；直角黑色按鈕（參考庫：Whatever、teenage engineering）*/
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0d0e0e);--ink:light-dark(#0b0b0b,#f2f2f0);--mid:light-dark(#555,#a8a8a4);--line:light-dark(#e6e6e3,#272828);--rule:light-dark(#0b0b0b,#f2f2f0);
---soft:light-dark(#f4f4f2,#171818);--desk:light-dark(#ececea,#1a1b1b);--sea:light-dark(#1f4e5a,#8fc3c6);--seaink:light-dark(#fff,#0b1314);
---warn:light-dark(#8a4b00,#f3c46b);--ok:light-dark(#1e6a43,#86d3a6);--ease:cubic-bezier(.19,1,.22,1);--pad:max(4vw,18px)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#111;--mid:#5c5c5c;--line:#e7e7e4;--rule:#111;
+--soft:#f5f5f3;--desk:#f1f1ee;--sea:#1f4e5a;--seaink:#fff;
+--warn:#8a4b00;--ok:#1e6a43;--ease:cubic-bezier(.19,1,.22,1);--pad:max(4vw,18px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:.02em}
@@ -31,8 +30,6 @@ a{color:inherit;text-underline-offset:3px}
 .top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .topin{max-width:1440px;margin:auto;padding:12px var(--pad);display:flex;align-items:center;gap:14px}
 .logo{height:36px;width:auto;display:block}.lg-w{display:none}
-:root[data-theme=dark] .lg-b{display:none}:root[data-theme=dark] .lg-w{display:block}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-b{display:none}:root:not([data-theme=light]) .lg-w{display:block}}
 .name{font-size:14px;line-height:1.4}.name b{display:block;font-weight:700;font-size:15px}
 .steps{margin-left:auto;display:flex;gap:22px;list-style:none;padding:0;margin-block:0;counter-reset:s;font-size:13.5px;color:var(--mid)}
 .steps li{display:flex;gap:6px;align-items:baseline}
@@ -45,7 +42,7 @@ a{color:inherit;text-underline-offset:3px}
 .kicker{font-size:13.5px;color:var(--mid);margin:0 0 18px;letter-spacing:.08em}
 h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(56px,10.5vw,164px);line-height:.98;letter-spacing:-.01em;margin:0}
 h1:focus{outline:none}
-.intro{font-size:17px;line-height:1.85;margin:0;max-width:26em}
+.intro{font-family:"Noto Serif TC",serif;font-weight:700;font-size:clamp(20px,2vw,26px);line-height:1.6;margin:0;max-width:26em}
 .resume{margin-top:16px;font-size:15px;color:var(--mid)}.resume:empty{display:none}
 .resume button{border:0;background:none;padding:8px 0;min-height:40px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 /* question sentence */
@@ -93,7 +90,7 @@ h1:focus{outline:none}
 .st:focus{outline:none}
 .st .tag{font-family:"Noto Sans TC",sans-serif;font-size:15px;font-weight:700;color:var(--sea);letter-spacing:.06em}
 .sp{grid-column:1;margin:0;font-size:15px;color:var(--mid);max-width:44em}
-.sw{grid-column:2;grid-row:2/4;align-self:end;border:1px solid var(--ink);background:none;padding:10px 16px;min-height:44px;font-size:14.5px;font-weight:500}
+.sw{grid-column:2;grid-row:2;align-self:end;border:1px solid var(--ink);background:none;padding:10px 16px;min-height:44px;font-size:14.5px;font-weight:500}
 .sw:hover{background:var(--ink);color:var(--bg)}
 .editor{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start;padding:8px 0 80px}
 @media(max-width:1040px){.editor{grid-template-columns:minmax(0,1fr)}}
@@ -168,16 +165,15 @@ mark{background:#ffe066;color:#000}
 <section class="wrap" id="pick">
   <div class="hero">
     <div>
-      <p class="kicker">國立政治大學學生會　幹事會</p>
-      <h1 id="h-pick" tabindex="-1">議會<br>文件</h1>
+            <h1 id="h-pick" tabindex="-1">議會<br>文件</h1>
     </div>
     <div>
-      <p class="intro">提案單、咨文、工作報告，照學生議會公版排好。選一份文件、填內容，就能下載 Word，或直接貼進 Google 文件。</p>
+      <p class="intro">照議會公版排好格式，<br>填完直接下載 Word。</p>
       <div class="resume" id="resume"></div>
     </div>
   </div>
   <form class="ask" id="ask" onsubmit="return false">
-    <fieldset><legend>不確定用哪一份？議會要處理的是</legend>
+    <fieldset><legend>不確定？議會要處理的是</legend>
       <label class="qq"><input type="radio" name="q" value="personnel">一個人</label>
       <label class="qq"><input type="radio" name="q" value="law">法規條文</label>
       <label class="qq"><input type="radio" name="q" value="general">其他一件事</label>
@@ -190,17 +186,14 @@ mark{background:#ffe066;color:#000}
     <ol class="list" id="cards"></ol>
     <aside class="spec" aria-hidden="true">
       <div class="specbox" id="specbox"><span class="vlabel" id="vlabel">一般提案</span><div class="paper" id="specpaper"></div></div>
-      <div class="speccap"><span id="speccap">樣張：一般提案</span><span>格式依議會公版</span></div>
+      <div class="speccap"><span id="speccap">樣張：一般提案</span></div>
     </aside>
   </div>
   <div class="faq">
     <h2>常見問題</h2>
     <details><summary>一般提案、人事提案、法規提案怎麼分？</summary><p>看議會要決定的是什麼：一個人（誰當部長、會計長、評議委員）→ 人事提案；法規條文（改字、加條、訂新法）→ 法規提案；其他所有事（追認聲明、解凍預算、追加預算、增設部門）→ 一般提案。</p></details>
     <details><summary>咨文和提案單差在哪？</summary><p>提案單是請議會「表決」某件事；咨文是會長用正式公文「請議會做某個動作」，最常見的是請議長召開臨時會（組織章程第二十條第二款）。開臨時會審預算時，咨文和預算案通常一起送。</p></details>
-    <details><summary>幹事會提法規案要連署嗎？</summary><p>不用議員連署，但要先經幹事會會議通過，並在程序暨法規委員會開會前提交（議事規則第七條）。議員提的法律案才需要 3 人共同提案或 3 人以上連署。</p></details>
-    <details><summary>次長要送人事提案嗎？</summary><p>一般不用：次長由部長報會長聘免，報議會備查。只有要超過常態人數增置次長時，才要經議會同意（組織章程第九條第三項、幹事會組織法第十七條）。</p></details>
-    <details><summary>預算書、決算書可以在這裡做嗎？</summary><p>不行。總預算書和決算書由會計單位用試算表彙整，請照財會的格式。這裡可以做預算解凍、追加預算、特別預算的「提案單」。</p></details>
-    <details><summary>填的內容會被存到哪裡？</summary><p>只存在你這台裝置的瀏覽器裡，方便下次繼續；學號不會存。不會上傳，也不會寄出。在共用電腦上用完可以按「清空」。</p></details>
+    <details><summary>填的內容存在哪裡？</summary><p>只存在這台裝置的瀏覽器，不會上傳；學號不會存。共用電腦用完請按「清空」。</p></details>
   </div>
 </section>
 
@@ -217,7 +210,7 @@ mark{background:#ffe066;color:#000}
       </div>
       <div id="chk" aria-live="polite"></div>
       <div class="desk" tabindex="0" role="region" aria-label="文件預覽，可捲動"><article class="paper" id="pv"></article></div>
-      <p class="foot">這裡只產生文件，不會寄出。送議會前請會長確認用字與立場，提案會列入議程並公開。格式依議會公版提案單、第23屆咨文與「［範本］部_一常工作報告」；條文以<a href="https://sc.video.nccu.edu.tw/km/1273">議會現行法規</a>為準。</p>
+      <p class="foot">只產生文件、不會寄出；送議會前請會長確認。條文以<a href="https://sc.video.nccu.edu.tw/km/1273">議會現行法規</a>為準。</p>
     </div>
   </div>
   <div class="mbar"><button class="btn" id="mpv">看預覽</button><button class="btn pri" id="mdl">下載 Word</button></div>
@@ -266,22 +259,22 @@ const LETTERS={
  其他:{title:'咨請政大學生會學生議會○○咨文',body:''}
 };
 const TYPES=[
- {k:'general',g:'提案單',n:'一般提案',when:'請議會通過或追認一件「事」',ex:['重大議題聲明的追認（10 日內）','預算解凍、追加預算、特別預算','增設政策部門'],not:'要議會同意某個人任職，用人事提案；要改法規條文，用修正法規。',sub:Object.keys(PRESETS),subk:'preset',
+ {k:'general',short:'請議會通過一件事',g:'提案單',n:'一般提案',when:'請議會通過或追認一件「事」',ex:['重大議題聲明的追認（10 日內）','預算解凍、追加預算、特別預算','增設政策部門'],not:'要議會同意某個人任職，用人事提案；要改法規條文，用修正法規。',sub:Object.keys(PRESETS),subk:'preset',
   def:()=>({preset:'其他',subject:'',cosign:UNIT,date:today(),reason:'',body:'',auto:true}),
   demo:{proposer:DEMO_P,subject:'擬請學生議會同意解凍第1類第10款第6科第17目「留影區費用」預算（新臺幣20,000元），請審議案。',cosign:UNIT,reason:'第23屆第2期間總預算經學生議會審議，前揭科目經決議凍結，解凍條件為向議會報告並經同意。',body:'拍貼機出借費20,000元，含離校舞會專屬拍貼框200張。\n設置時間10:00至21:30。\n備案為拍立得或與攝影團隊合作。',auto:true}},
- {k:'personnel',g:'提案單',n:'人事提案',when:'請議會同意「某個人」擔任職務',ex:['部長（會長提名，議會同意）','會計長、評議委員','機要人員、增置次長'],not:'一般次長只要報議會備查，不用提案。',sub:Object.keys(POS),subk:'pos',
+ {k:'personnel',short:'請議會同意人選',g:'提案單',n:'人事提案',when:'請議會同意「某個人」擔任職務',ex:['部長（會長提名，議會同意）','會計長、評議委員','機要人員、增置次長'],not:'一般次長只要報議會備查，不用提案。',sub:Object.keys(POS),subk:'pos',
   def:()=>({pos:'部長',dept:'',title:'部長',name:'',major:'',sid:'',law:POS.部長.law,exp:'',plan:'',date:today(),subj:''}),
   demo:{proposer:DEMO_P,pos:'部長',dept:'權益部',title:'部長',name:'王○○',major:'政治系三年級',law:POS.部長.law,exp:'第26屆權益部次長\n校務會議學生代表',plan:'推動選課制度改善\n建立權益議題月報'}},
- {k:'amend',g:'附對照表',n:'修正法規',when:'修改「已經存在」的法規條文',ex:['某條改字、加「第四條之一」','部分條文或全文修正'],not:'沒有這部法規、要從頭訂，用新訂法規。',
+ {k:'amend',short:'修改現有法規',g:'附對照表',n:'修正法規',when:'修改「已經存在」的法規條文',ex:['某條改字、加「第四條之一」','部分條文或全文修正'],not:'沒有這部法規、要從頭訂，用新訂法規。',
   def:()=>({by:'幹事會',law:'',scope:'指定條文',arts:'',cosign:UNIT,date:today(),reason:'',rows:[{a:'',b:'',c:''}]}),
   demo:{proposer:DEMO_P,by:'幹事會',law:'學生會請款領款辦法',scope:'指定條文',arts:'四條之一',cosign:UNIT,reason:'將一般行政費不得核銷食品及飲料之慣例明文化，落實一般行政費之妥善運用。',rows:[{a:'第四條之一\n一般行政費禁止核銷食品及飲料類。',b:'（無）',c:'一、本條新增。\n二、明定一般行政費之核銷範圍。'}]}},
- {k:'newlaw',g:'附條文表',n:'新訂法規',when:'制定一部「新的」法規或辦法',ex:['新的條例、辦法、規則'],not:'只是改現有法規，用修正法規。',
+ {k:'newlaw',short:'制定新法規',g:'附條文表',n:'新訂法規',when:'制定一部「新的」法規或辦法',ex:['新的條例、辦法、規則'],not:'只是改現有法規，用修正法規。',
   def:()=>({by:'幹事會',law:'',cosign:UNIT,date:today(),reason:'',rows:[{a:'',c:''}]}),
   demo:{proposer:DEMO_P,by:'幹事會',law:'學生會○○辦法',cosign:UNIT,reason:'為○○，特制定本辦法。',rows:[{a:'第一條\n本辦法依○○訂定之。',c:'明定本辦法之法源依據。'},{a:'第二條\n本辦法適用於○○。',c:'明定適用範圍。'}]}},
- {k:'letter',g:'會長',n:'咨文',when:'會長正式「請議會做某個動作」',ex:['常會來不及審預算，請開臨時會','復議案急需處理，請開臨時會'],not:'要議會表決的內容本身，另外用提案單送。',sub:Object.keys(LETTERS),subk:'preset',
+ {k:'letter',short:'請議會召開臨時會',g:'會長',n:'咨文',when:'會長正式「請議會做某個動作」',ex:['常會來不及審預算，請開臨時會','復議案急需處理，請開臨時會'],not:'要議會表決的內容本身，另外用提案單送。',sub:Object.keys(LETTERS),subk:'preset',
   def:()=>({preset:'召開臨時會審議預決算',title:LETTERS.召開臨時會審議預決算.title,no:'',seq:'1',body:LETTERS.召開臨時會審議預決算.body,to:'政大學生會學生議會',signer:'',date:today()}),
   demo:{title:LETTERS.召開臨時會審議預決算.title,seq:'1',body:LETTERS.召開臨時會審議預決算.body,to:'政大學生會學生議會',signer:'○○○'}},
- {k:'report',g:'常會前',n:'工作報告',when:'每次常會前，各部門報告進度',ex:['一常、二常、三常工作報告','已完成／進行中／準備開始'],not:'活動結束後的檢討書不是這張表。',
+ {k:'report',short:'常會前報告進度',g:'常會前',n:'工作報告',when:'每次常會前，各部門報告進度',ex:['一常、二常、三常工作報告','已完成／進行中／準備開始'],not:'活動結束後的檢討書不是這張表。',
   def:()=>({nth:'1',dept:'',head:'',date:today(),notes:'',rows:[{s:'done',time:'',item:'',desc:'',rev:''}]}),
   demo:{nth:'2',dept:'權益部',head:'○○○',rows:[{s:'done',time:'9月',item:'共享傘系統引入校園',desc:'完成需求問卷分析，獲永續辦與總務處支持。',rev:''},{s:'doing',time:'10月',item:'雨傘除水器',desc:'需求表單完成，預計與圖書館討論。',rev:''},{s:'todo',time:'11月',item:'校內計程車',desc:'發放需求表單並於總務會議提出。',rev:''}]}}
 ];
@@ -398,22 +391,21 @@ function checks(B){
 
 /* ---------- 表單 ---------- */
 const AIF={reason:'提案緣由及說明',body:'提案本文',exp:'個人經歷',plan:'部門規劃'};
-const PH={subject:'例：擬請學生議會同意解凍第1類第10款第6科第17目「留影區費用」預算（新臺幣20,000元），請審議案。',reason:'例：依本會組織章程第○條……爰提出本案，敬請審議。',body:'一行寫一點，會自動加上「一、二、三、」',dept:'例：權益部',name:'例：王小明',major:'例：政治系三年級',exp:'一行一項，例：第26屆權益部次長',plan:'一行一項，例：推動選課制度改善',law:'例：學生會請款領款辦法',arts:'例：三、五及七',cosign:'用「、」分隔',head:'部長姓名',notes:'例：9/15 和總務處開會談共享傘，總務處支持，10月邀廠商會勘'};
+const PH={subject:'例：擬請學生議會同意……，請審議案。',reason:'例：依本會組織章程第○條……爰提出本案，敬請審議。',body:'一行寫一點，會自動加上「一、二、三、」',dept:'例：權益部',name:'例：王小明',major:'例：政治系三年級',exp:'一行一項，例：第26屆權益部次長',plan:'一行一項，例：推動選課制度改善',law:'例：學生會請款領款辦法',arts:'例：三、五及七／四條之一',cosign:'用「、」分隔',head:'部長姓名',notes:'例：9/15 和總務處開會談共享傘，總務處支持，10月邀廠商會勘'};
 const F={
- general:[['grp','主旨',[['area','subject','提案主旨',2,'一句話，結尾用「請審議案。」或「提請討論。」']]],
-  ['grp','內容',[['area','reason','提案緣由及說明',3,'為什麼要提、依據哪條法規'],['area','body','提案本文',5,'具體內容與執行方式'],['chk','auto','自動加上「一、二、三、」編號']]],
-  ['grp','提案人',[['row',['grole'],['gname']],['date','date','提案日期'],['text','cosign','連署人','幹事會提案寫「單位提案免連署。」']]]],
+ general:[['grp','內容',[['area','subject','提案主旨',2],['area','reason','提案緣由及說明',3],['area','body','提案本文',5],['chk','auto','自動加上「一、二、三、」編號']]],
+  ['grp','提案人',[['row',['grole'],['gname']],['date','date','提案日期'],['text','cosign','連署人']]]],
  personnel:[['grp','被提名人',[['row',['text','name','姓名'],['text','title','職稱']],['text','dept','部門'],['row',['text','major','系級'],['text','sid','學號','不會存在瀏覽器裡']]]],
-  ['grp','內容',[['text','law','法源依據','選職位會自動帶入，可修改'],['area','exp','個人經歷',3],['area','plan','部門規劃',3],['text','subj','主旨','自動產生；要改再填']]],
+  ['grp','內容',[['text','law','法源依據'],['area','exp','個人經歷',3],['area','plan','部門規劃',3],['text','subj','主旨（要改再填）']]],
   ['grp','提案人',[['row',['grole'],['gname']],['date','date','提案日期']]]],
- amend:[['grp','法規',[['sel','by','提案單位',['幹事會','學生議員']],['text','law','法規名稱','不用加引號'],['row',['sel','scope','修正範圍',['指定條文','部分條文','全文']],['text','arts','條號','例：三、五及七；新增條文寫「四條之一」']]]],
-  ['grp','內容',[['area','reason','提案緣由及說明',4,'草案總說明：理由、法源']]],
+ amend:[['grp','法規',[['sel','by','提案單位',['幹事會','學生議員']],['text','law','法規名稱'],['row',['sel','scope','修正範圍',['指定條文','部分條文','全文']],['text','arts','條號']]]],
+  ['grp','內容',[['area','reason','提案緣由及說明',4]]],
   ['grp','條文對照表',[['rows',[['a','修正條文'],['b','現行條文'],['c','說明']]]]],
   ['grp','提案人',[['row',['grole'],['gname']],['date','date','提案日期'],['text','cosign','連署人']]]],
- newlaw:[['grp','法規',[['sel','by','提案單位',['幹事會','學生議員']],['text','law','法規名稱']]],['grp','內容',[['area','reason','提案緣由及說明',4,'草案總說明：理由、法源']]],
+ newlaw:[['grp','法規',[['sel','by','提案單位',['幹事會','學生議員']],['text','law','法規名稱']]],['grp','內容',[['area','reason','提案緣由及說明',4]]],
   ['grp','條文',[['rows',[['a','條文'],['c','說明']]]]],['grp','提案人',[['row',['grole'],['gname']],['date','date','提案日期'],['text','cosign','連署人']]]],
- letter:[['grp','咨文',[['text','title','標題'],['area','body','內文',8,'一段一行']]],
-  ['grp','字號與署名',[['row',['date','date','日期'],['text','seq','當日第幾號']],['text','no','字號','留空就依日期自動編'],['row',['text','to','受文'],['text','signer','會長姓名','留空就用「提案人姓名」']]]]],
+ letter:[['grp','咨文',[['text','title','標題'],['area','body','內文',8]]],
+  ['grp','字號與署名',[['row',['date','date','日期'],['text','seq','當日第幾號']],['text','no','字號（留空自動編）'],['row',['text','to','受文'],['text','signer','會長姓名']]]]],
  report:[['grp','基本資料',[['row',['sel','nth','第幾次常會',['1','2','3','4','5','6']],['date','date','填寫日期']],['row',['text','dept','部門'],['text','head','部長']]]],
   ['ainotes'],
   ['grp','工作項目',[['rows',[['s','分類'],['time','時間'],['item','工作項目'],['desc','執行情形說明'],['rev','檢討與建議']]]]]]
@@ -423,8 +415,8 @@ function field(f){
  if(ty=='grp')return `<div class="grp"><h2>${k}</h2>${lab.map(field).join('')}</div>`;
  if(ty=='row')return `<div class="row2">${field(f[1])}${field(f[2])}</div>`;
  if(ty=='ainotes')return `<div class="grp aionly"><h2>隨手筆記</h2><div class="fld"><label for="f_notes">貼上 LINE／Discord 的進度紀錄<span class="hint">AI 會整理成下面的表格列，再逐列確認</span></label><textarea id="f_notes" data-k="notes" rows="4" placeholder="${esc(PH.notes)}">${esc(d.notes)}</textarea><button class="ai" data-ai="table">AI 整理成表格</button></div></div>`;
- if(ty=='grole')return `<div class="fld"><label for="g_role">提案人職稱<span class="hint">可直接改，例：權益部部長</span></label><input id="g_role" data-g="role" list="roles" value="${esc(G.role)}"></div>`;
- if(ty=='gname')return `<div class="fld"><label for="g_name">提案人姓名<span class="hint">填一次，所有文件共用</span></label><input id="g_name" data-g="name" value="${esc(G.name)}" placeholder="例：王小明" autocomplete="name"></div>`;
+ if(ty=='grole')return `<div class="fld"><label for="g_role">提案人職稱</label><input id="g_role" data-g="role" list="roles" value="${esc(G.role)}"></div>`;
+ if(ty=='gname')return `<div class="fld"><label for="g_name">提案人姓名</label><input id="g_name" data-g="name" value="${esc(G.name)}" placeholder="例：王小明" autocomplete="name"></div>`;
  const v=esc(d[k]),H=hint||(ty=='text'||ty=='date'||ty=='sel'?x:''),hh=H&&typeof H=='string'?`<span class="hint">${esc(H)}</span>`:'',ph=PH[k]?` placeholder="${esc(PH[k])}"`:'';
  if(ty=='text')return `<div class="fld"><label for="f_${k}">${lab}${hh}</label><input id="f_${k}" data-k="${k}" value="${v}"${ph}${k=='sid'?' inputmode="numeric" autocomplete="off"':''}></div>`;
  if(ty=='date')return `<div class="fld"><label for="f_${k}">${lab}</label><input type="date" id="f_${k}" data-k="${k}" value="${v}"></div>`;
@@ -444,7 +436,7 @@ function showSpec(k){
 }
 function fitSpec(){const b=$('#specbox');if(b&&b.clientWidth)b.style.setProperty('--sc',Math.min(.62,(b.clientWidth*.78)/794).toFixed(3))}
 function renderPick(){
- $('#cards').innerHTML=TYPES.map(t=>`<li class="row" data-card="${t.k}"><button class="nm" data-open="${t.k}">${t.n}<small>${t.g}</small></button><span class="arrow" aria-hidden="true">→</span><p class="when">${t.when}。${t.ex.join('、')}。</p>${t.sub?`<div class="subs" aria-label="${t.n}的常用情況">${t.sub.map(s=>`<button data-open="${t.k}" data-sub="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}</li>`).join('');
+ $('#cards').innerHTML=TYPES.map(t=>`<li class="row" data-card="${t.k}"><button class="nm" data-open="${t.k}">${t.n}</button><span class="arrow" aria-hidden="true">→</span><p class="when">${t.short}</p>${t.sub?`<div class="subs" aria-label="${t.n}的常用情況">${t.sub.map(s=>`<button data-open="${t.k}" data-sub="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}</li>`).join('');
  const p=$('#specpaper');if(!p.innerHTML){const t=T(specK);p.innerHTML=paperOf(specK,{...t.def(),...t.demo})}
  fitSpec();
  $('#resume').innerHTML=last&&T(last)?`上次在做「${T(last).n}」，<button data-open="${last}" data-keep="1">繼續編輯</button>`:'';
@@ -452,11 +444,11 @@ function renderPick(){
 new ResizeObserver(fitSpec).observe(document.getElementById('specbox'));
 function renderSum(){
  const t=T(cur),d=D[cur],sub=t.subk?d[t.subk]:'';
- $('#sum').innerHTML=`<button class="back" id="back">← 所有文件</button><h1 class="st" tabindex="-1">${t.n}${sub&&sub!='其他'?`<span class="tag">${esc(sub)}</span>`:''}</h1><p class="sp">用在：${t.when}。${esc(t.not)}</p><button class="sw" id="sw">換一種文件</button>`;
+ $('#sum').innerHTML=`<button class="back" id="back">← 所有文件</button><h1 class="st" tabindex="-1">${t.n}${sub&&sub!='其他'?`<span class="tag">${esc(sub)}</span>`:''}</h1><button class="sw" id="sw">換一種文件</button>`;
 }
 function renderForm(){
  const t=T(cur);
- $('#form').innerHTML=(t.sub?`<div class="grp"><h2>${cur=='personnel'?'職位':'情況'}</h2><div class="fld"><label for="f_${t.subk}">${cur=='personnel'?'要任命的職位':'選最接近的情況'}<span class="hint">${cur=='personnel'?'會自動帶入法源和主旨':'會帶入建議文字，未填處以 ○○ 標示'}</span></label><select id="f_${t.subk}" data-k="${t.subk}">${t.sub.map(o=>`<option${o==D[cur][t.subk]?' selected':''}>${esc(o)}</option>`).join('')}</select></div></div>`:'')+F[cur].map(field).join('');
+ $('#form').innerHTML=(t.sub?`<div class="grp"><div class="fld"><label for="f_${t.subk}">${cur=='personnel'?'職位':'樣板'}</label><select id="f_${t.subk}" data-k="${t.subk}">${t.sub.map(o=>`<option${o==D[cur][t.subk]?' selected':''}>${esc(o)}</option>`).join('')}</select></div></div>`:'')+F[cur].map(field).join('');
  if(cur=='personnel')$('#f_dept').closest('.fld').hidden=!POS[D.personnel.pos].dept;
  $$('.ai').forEach(b=>b.classList.toggle('on',!!sample));
  $$('.aionly').forEach(b=>b.hidden=!sample);
