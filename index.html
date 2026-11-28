@@ -32,7 +32,7 @@
    COLOUR and TYPE: 米白 #FAFAF7 底、墨黑字，六個粉彩色各代表一種文件；Noto Sans TC 900 大標、內文行高 1.75
    LAYOUT: 大標＋引導問題 → 4 欄便當格（一般提案 2×2、工作報告整列）→ 常見問題；填寫頁左表單右預覽，600px 以下單欄 */
 :root{color-scheme:light;--bg:#fafaf7;--ink:#161616;--mid:#5a5a5a;--line:#e6e5df;--card:#fff;--ring:#d6d5cf;
---c-general:#ffe1cf;--c-personnel:#dce6ff;--c-amend:#ddf1e4;--c-newlaw:#fff0b3;--c-letter:#e9e1ff;--c-report:#dcedee;
+--c-general:#ffe1cf;--c-personnel:#dce6ff;--c-amend:#ddf1e4;--c-newlaw:#fff0b3;--c-letter:#e9e1ff;--c-report:#dcedee;--c-record:#ffe1ea;
 --tone:#ffe1cf;--warnbg:#fff3e0;--warn:#8a4b00;--okbg:#e6f4ea;--ok:#1e6a43;--focus:#2f5bd3;--ease:cubic-bezier(.22,1,.36,1);--pad:max(3vw,18px);--r:24px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
@@ -54,7 +54,7 @@ a{color:inherit;text-underline-offset:3px}
 .steps li.on{background:var(--ink);color:#fff}
 .steps li.done::before{content:"✓　"}
 /* pick head */
-.head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 40px;align-items:end;padding:clamp(20px,3vw,40px) 0 22px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 40px;align-items:end;padding:clamp(20px,3vw,40px) 0 22px}
 h1{font-weight:900;font-size:clamp(38px,5.2vw,76px);line-height:1.1;margin:0}
 .lede{margin:10px 0 0;font-size:17px;color:var(--mid)}
 h1:focus{outline:none}
@@ -86,8 +86,11 @@ h1:focus{outline:none}
 .t-general h2{font-size:clamp(34px,3.6vw,52px)}
 .t-general .mini{--s:.44;--x:47%;--y:24%}
 .t-personnel{--tone:var(--c-personnel)}.t-amend{--tone:var(--c-amend)}.t-newlaw{--tone:var(--c-newlaw)}.t-letter{--tone:var(--c-letter)}
-.t-report{grid-column:span 4;--tone:var(--c-report);min-height:190px}
-.t-report .mini{--s:.3;--x:70%;--y:34%;--rot:0deg}
+.t-report{grid-column:span 2;--tone:var(--c-report)}
+.t-report .mini{--s:.3;--x:52%;--y:40%}
+.t-record{grid-column:span 2;--tone:var(--c-record)}
+.t-record .mini{--s:.3;--x:56%;--y:40%}
+.t-record .subs{max-width:52%}
 .subs{position:absolute;left:24px;bottom:22px;display:flex;flex-wrap:wrap;gap:6px;max-width:46%;z-index:2}
 .subs button{border:0;background:#ffffffc4;border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px;font-weight:500;backdrop-filter:blur(4px)}
 .subs button:hover{background:#fff}
@@ -159,8 +162,8 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .paper td{border:1px solid #000;padding:5px 7px;vertical-align:top;white-space:pre-wrap}
 .paper td.hd{background:#e6e6e6;text-align:center;font-weight:700}.paper td.b{font-weight:700}
 mark{background:#ffe066;color:#000}
-@media(max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.t-general,.t-report{grid-column:span 2}.t-general{grid-row:span 1;min-height:300px}.head{grid-template-columns:minmax(0,1fr)}.ask fieldset{justify-content:flex-start}.ask legend,.answer{text-align:left}}
-@media(max-width:600px){.steps{display:none}.bento{grid-template-columns:minmax(0,1fr)}.t-general,.t-report{grid-column:auto}.t-general{min-height:240px}.subs{max-width:none;right:24px;left:24px}.t-general .mini{display:none}.row2{grid-template-columns:minmax(0,1fr)}.paper{font-size:15px}.sw{margin-left:0}}
+@media(max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.t-general,.t-report,.t-record{grid-column:span 2}.t-general{grid-row:span 1;min-height:300px}.head{grid-template-columns:minmax(0,1fr)}.ask fieldset{justify-content:flex-start}.ask legend,.answer{text-align:left}}
+@media(max-width:600px){.steps{display:none}.bento{grid-template-columns:minmax(0,1fr)}.t-general,.t-report,.t-record{grid-column:auto}.t-general,.t-record{min-height:240px}.t-record .mini{display:none}.t-record .subs{max-width:none;right:24px}.subs{max-width:none;right:24px;left:24px}.t-general .mini{display:none}.row2{grid-template-columns:minmax(0,1fr)}.paper{font-size:15px}.sw{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -182,6 +185,7 @@ mark{background:#ffe066;color:#000}
         <label class="qq"><input type="radio" name="q" value="general">其他一件事</label>
         <label class="qq"><input type="radio" name="q" value="law">法規條文</label>
         <label class="qq"><input type="radio" name="q" value="letter">召開會議</label>
+        <label class="qq"><input type="radio" name="q" value="record">報備查</label>
         <label class="qq"><input type="radio" name="q" value="report">部門進度報告</label>
       </fieldset>
       <p class="answer" id="answer" aria-live="polite"></p>
@@ -191,6 +195,7 @@ mark{background:#ffe066;color:#000}
   <div class="faq">
     <h2>常見問題</h2>
     <details><summary>一般提案、人事提案、法規提案怎麼分？</summary><p>看議會要決定的是什麼。同意某個人任職用人事提案，改法規條文或訂新法規用法規提案。預算解凍、追加預算、動支預備金在「一般提案」裡選，產出的是預算提案單。其他事情都用一般提案。</p></details>
+    <details><summary>什麼時候用備查案？</summary><p>議會不表決、只是要讓議會知道的時候，例如次長名單、會計長代表、部長辭職。要議會同意的人事（部長、增置次長）還是用人事提案。幹事會自己訂的辦法修正，過去也多送「請備查」。</p></details>
     <details><summary>咨文和提案單差在哪？</summary><p>提案單是請議會表決一件事。咨文是會長用公文請議會做某個動作，最常見的是咨請召開臨時會（組織章程第二十條第一項第二款），要審的案子另外附上提案單。</p></details>
     <details><summary>填的內容存在哪裡？</summary><p>只存在這台裝置的瀏覽器，不會上傳；學號不會存。共用電腦用完請按「清空」。</p></details>
   </div>
@@ -224,6 +229,7 @@ const CN='〇一二三四五六七八九',UP='零壹貳參肆伍陸柒捌玖';
 const cn=n=>{n=+n;if(n<=10)return n==10?'十':CN[n];if(n<20)return '十'+CN[n%10];return CN[Math.floor(n/10)]+'十'+(n%10?CN[n%10]:'')};
 const up=n=>{n=+n;if(n<10)return UP[n];if(n==10)return '拾';if(n<20)return '拾'+UP[n%10];return UP[Math.floor(n/10)]+'拾'+(n%10?UP[n%10]:'')};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const wd=s=>{if(!s)return '西元○年○月○日';const [y,m,dd]=s.split('-').map(Number);return `西元${y}年${m}月${dd}日`};
 const ymd=s=>{const [y,m,d]=(s||today()).split('-').map(Number);return {y,m,d}};
 const west=s=>{const {y,m,d}=ymd(s);return `西元 ${y} 年 ${m} 月 ${d} 日`};
 const roc=s=>{const {y,m,d}=ymd(s);return `${y-1911}/${m}/${d}`};
@@ -242,6 +248,8 @@ const PRESETS={
  追加預算:{kind:'預算提案',subject:'提請追加本會第1類第○款第○科第○目之○○，請審議案。',reason:'一、依本會○○學年度預算，第1類第○款第○科第○目「○○」原編列新臺幣○○元。\n二、然查○○，經費不敷新臺幣○○元。\n三、爰依本會預算法第四十三條，提請追加前揭預算。',body:'說明請見附件。'},
  動支預備金:{kind:'預算提案',subject:'擬請同意動支○○部「第一預備金」（1-10-5-1）新臺幣○○元整，簽請核示。',reason:'一、依本會○○學年度預算，○○「○○」項目原編列預算新臺幣○○元。\n二、然查○○，所需總金額共計新臺幣○○元，經費不敷新臺幣○○元。\n三、為使○○得以順利進行，擬動支「第一預備金」項下經費新臺幣○○元，以補足差額。',body:'依本會預算法第三十四條規定，動支第一預備金每項計畫或每筆金額累計超過五千元者，應通知學生議會預算委員會，並送大會備查。'},
  增設政策部門:{subject:'政策部門○○成立案。',reason:'爰依本會幹事會組織法第七條第二項，依政見並斟酌實際情形，提請學生議會同意增設幹事會政策部門○○。',body:'一、施政理念\n○○\n二、組織架構\n○○\n三、學期專案規劃\n○○\n四、組織進度\n○○'},
+ 總預算案:{subject:'提請學生議會審議第○屆學生會第○期間預算案。',reason:'依據本會預算法第二十三條規定，提請學生議會審議之。',body:'提請學生議會審核第○屆學生會第○期間預算案，敬請 學生議會審議。'},
+ 總決算案:{subject:'提請學生議會審議第○屆學生會第○期間決算案。',reason:'依據本會決算法第十六條之一規定，提請學生議會審議之。',body:'提請學生議會審核第○屆學生會第○期間決算案，敬請 學生議會審議。'},
  其他:{subject:'',reason:'',body:''}
 };
 const POS={
@@ -250,8 +258,13 @@ const POS={
  增置次長:{law:'本會組織章程第九條第三項及幹事會組織法第十七條第一項但書',dept:1,title:'次長'},
  機要人員:{law:'本會幹事會組織法第二十條第一項',dept:0,title:'機要人員'},
  評議委員:{law:'本會組織章程第二十六條',dept:0,title:'委員'},
+ 選委會委員:{law:'本會選舉罷免執行委員會組織條例第五條',dept:0,title:'委員'},
+ 學聯代表:{law:'本會臺灣學生聯合會組織章程施行法第六條',dept:0,title:'本會代表'},
+ 研學會副總幹事:{law:'本會研究生學會組織章程第十四條第二款',dept:0,title:'副總幹事'},
  其他:{law:'',dept:1,title:''}
 };
+const RECS={次長名單:1,次長變動:1,會計長代表:1,部長辭職或免職:1};
+const LAW17='依幹事會組織法第十七條第一項前段之規定：「各部門得置副主管一至二人，任期至第三條所定最末日止，人選由部門主管報請會長聘免之，並報請學生議會備查。」，又依該條第二項之規定：「前項副主管稱為次長。但有必要時得另定職稱，並報請學生議會備查。部門副主管之變動情形，應定期報請學生議會備查。」';
 const LETTERS={
  召開臨時會:{body:'為討論具時效性之本會現時及未來營運事項，爰依本會組織章程第二十條第一項第二款之規定，咨請貴議會召開臨時會，俾利審議○○案。'},
  召開臨時會審議預決算:{body:'本會因故未能於學生議會第○屆第○會期第○次常會審議○○預算案及決算案。預決算關乎全校學生自治組織業務之運作，若延遲審議恐造成業務窒礙，並對第三人產生不利影響，爰依本會組織章程第二十條第一項第二款之規定，咨請貴議會召開臨時會，俾利審議前揭案件。'},
@@ -262,18 +275,21 @@ const TYPES=[
  {k:'general',short:'一般事項與預算案',g:'提案單',n:'一般提案',when:'請議會通過或追認一件「事」',ex:['重大議題聲明的追認（10 日內）','預算解凍、追加預算、動支預備金','增設政策部門'],not:'要議會同意某個人任職，用人事提案；要改法規條文，用修正法規。',sub:Object.keys(PRESETS),subk:'preset',
   def:()=>({preset:'其他',subject:'',cosign:UNIT,date:today(),reason:'',body:'',auto:true}),
   demo:{proposer:DEMO_P,preset:'預算解凍',subject:'提請解凍本會第1類第8款第2科第1至8、第16目之市集籌辦經費。',cosign:UNIT,reason:'據大會於民114年10月7日對以上各目之決議「待提出新的廠商報價單後，交付委員會審查，通過後使得解凍。」今本會附上更新之報價單，懇請委員會解凍。',body:'說明請見附件。',auto:true}},
- {k:'personnel',short:'請議會同意人選',g:'提案單',n:'人事提案',when:'請議會同意「某個人」擔任職務',ex:['部長（會長提名，議會同意）','會計長、評議委員','機要人員、增置次長'],not:'一般次長只要報議會備查，不用提案。',sub:Object.keys(POS),subk:'pos',
+ {k:'personnel',short:'請議會同意人選',g:'提案單',n:'人事提案',when:'請議會同意「某個人」擔任職務',ex:['部長、會計長、增置次長','評議委員、選委會委員、機要人員','學聯代表、研學會副總幹事'],not:'一般次長、會計長代表只要報議會備查，用備查案。',sub:Object.keys(POS),subk:'pos',
   def:()=>({pos:'部長',dept:'',title:'部長',name:'',major:'',sid:'',law:POS.部長.law,exp:'',plan:'',date:today(),subj:''}),
   demo:{proposer:DEMO_P,pos:'部長',dept:'權益部',title:'部長',name:'王○○',major:'政治系三年級',law:POS.部長.law,exp:'第26屆權益部次長\n校務會議學生代表',plan:'推動選課制度改善\n建立權益議題月報'}},
  {k:'amend',short:'修改現有法規',g:'附對照表',n:'修正法規',when:'修改「已經存在」的法規條文',ex:['某條改字、加「第四條之一」','部分條文或全文修正'],not:'沒有這部法規、要從頭訂，用新訂法規。',
-  def:()=>({by:'幹事會',law:'',scope:'指定條文',arts:'',cosign:UNIT,date:today(),reason:'',rows:[{a:'',b:'',c:''}]}),
+  def:()=>({by:'幹事會',mode:'請審議',law:'',scope:'指定條文',arts:'',cosign:UNIT,date:today(),reason:'',rows:[{a:'',b:'',c:''}]}),
   demo:{proposer:DEMO_P,by:'幹事會',law:'學生會請款領款辦法',scope:'指定條文',arts:'四條之一',cosign:UNIT,reason:'將一般行政費不得核銷食品及飲料之慣例明文化，落實一般行政費之妥善運用。',rows:[{a:'第四條之一\n一般行政費禁止核銷食品及飲料類。',b:'（無）',c:'一、本條新增。\n二、明定一般行政費之核銷範圍。'}]}},
  {k:'newlaw',short:'制定新法規',g:'附條文表',n:'新訂法規',when:'制定一部「新的」法規或辦法',ex:['新的條例、辦法、規則'],not:'只是改現有法規，用修正法規。',
-  def:()=>({by:'幹事會',law:'',cosign:UNIT,date:today(),reason:'',rows:[{a:'',c:''}]}),
-  demo:{proposer:DEMO_P,by:'幹事會',law:'學生會○○辦法',cosign:UNIT,reason:'為○○，特制定本辦法。',rows:[{a:'第一條\n本辦法依○○訂定之。',c:'明定本辦法之法源依據。'},{a:'第二條\n本辦法適用於○○。',c:'明定適用範圍。'}]}},
+  def:()=>({by:'幹事會',mode:'請審議',law:'',cosign:UNIT,date:today(),reason:'',rows:[{a:'',c:''}]}),
+  demo:{proposer:DEMO_P,by:'幹事會',law:'學生會○○條例',cosign:UNIT,reason:'為○○，特制定本辦法。',rows:[{a:'第一條\n本辦法依○○訂定之。',c:'明定本辦法之法源依據。'},{a:'第二條\n本辦法適用於○○。',c:'明定適用範圍。'}]}},
  {k:'letter',short:'請議會召開臨時會',g:'會長',n:'咨文',when:'會長正式「請議會做某個動作」',ex:['常會來不及審預算，請開臨時會','復議案急需處理，請開臨時會'],not:'要議會表決的內容本身，另外用提案單送。',sub:Object.keys(LETTERS),subk:'preset',
   def:()=>({preset:'召開臨時會',no:'',seq:'1',body:LETTERS.召開臨時會.body,to:'學生議會',signer:'',date:today()}),
   demo:{preset:'召開臨時會',seq:'1',body:'為討論具時效性之本會現時及未來營運事項，爰依本會組織章程第二十條第一項第二款之規定，咨請貴議會召開臨時會，俾利審議本會現時及未來營運人事任命案、法律案及其他提案。',to:'學生議會',signer:'○○○'}},
+ {k:'record',short:'次長名單、會計長代表',g:'提案單',n:'備查案',when:'報給議會知道，議會不表決',ex:['副主管（次長）名單及職稱、變動','指定會計長代表','部長辭職或免職'],not:'要議會同意的人事（部長、增置次長）用人事提案。',sub:Object.keys(RECS),subk:'preset',
+  def:()=>({preset:'次長名單',nth:'',date:today(),rows:[{a:'',b:'',c:'',e:''}],rep1:'',end1:'',rep2:'',start2:'',end2:'',dept:'',who:'',act:'辭職',pub:'',why:''}),
+  demo:{preset:'次長名單',nth:'二十七',rows:[{a:'活動部／次長',b:'王○○',c:'',e:'政治二'},{a:'權益部／教務議題組次長',b:'林○○',c:'',e:'教育二'},{a:'公關部／企業贊助組次長',b:'陳○○',c:'',e:'企管三'}]}},
  {k:'report',short:'常會前報告進度',g:'常會前',n:'工作報告',when:'每次常會前，各部門報告進度',ex:['一常、二常、三常工作報告','已完成／進行中／準備開始'],not:'活動結束後的檢討書不是這張表。',
   def:()=>({nth:'1',dept:'',head:'',date:today(),notes:'',rows:[{s:'done',time:'',item:'',desc:'',rev:''}]}),
   demo:{nth:'2',dept:'權益部',head:'○○○',rows:[{s:'done',time:'9月',item:'共享傘系統引入校園',desc:'完成需求問卷分析，獲永續辦與總務處支持。',rev:''},{s:'doing',time:'10月',item:'雨傘除水器',desc:'需求表單完成，預計與圖書館討論。',rev:''},{s:'todo',time:'11月',item:'校內計程車',desc:'發放需求表單並於總務會議提出。',rev:''}]}}
@@ -290,8 +306,8 @@ for(const k in D)if(D[k])delete D[k].proposer;
 const saveG=()=>{try{localStorage.setItem(GKEY,JSON.stringify(G))}catch(e){}};
 const meText=()=>((G.role||'').trim()+' '+((G.name||'').trim()||'○○○')).trim();
 for(const t of TYPES)D[t.k]=Object.assign(t.def(),D[t.k]||{});
-D.personnel.sid='';
-const save=()=>{try{const c=JSON.parse(JSON.stringify(D));c.personnel.sid='';localStorage.setItem(KEY,JSON.stringify({D:c,last:cur||last}))}catch(e){}};
+D.personnel.sid='';D.record.rows.forEach(r=>r.c='');
+const save=()=>{try{const c=JSON.parse(JSON.stringify(D));c.personnel.sid='';c.record.rows.forEach(r=>r.c='');localStorage.setItem(KEY,JSON.stringify({D:c,last:cur||last}))}catch(e){}};
 
 /* ---------- 文件模型 ---------- */
 const P=(text,o={})=>({t:'p',text,...o});
@@ -303,7 +319,7 @@ function proposal(kind,d,reason,body){
 }
 function personnelSubject(d){
  const n=d.name||'○○○',dp=d.dept||'○○部',tt=d.title||POS[d.pos].title||'○○';
- const act={會計長:`同意任命${n}為本會會計長`,評議委員:`同意任命${n}為評議委員會${tt}`,增置次長:`同意${dp}增置次長一人，並由${n}擔任`,機要人員:`同意${n}擔任本會${tt}`}[d.pos]||`同意任命${n}為${dp}${tt}`;
+ const act={會計長:`同意任命${n}為本會會計長`,評議委員:`同意任命${n}為評議委員會${tt}`,增置次長:`同意${dp}增置次長一人，並由${n}擔任`,機要人員:`同意${n}擔任本會${tt}`,選委會委員:`同意任命${n}為選舉罷免執行委員會${tt}`,學聯代表:`同意任命${n}為臺灣學生聯合會${tt}`,研學會副總幹事:`同意任命${n}為研究生學會${tt}`}[d.pos]||`同意任命${n}為${dp}${tt}`;
  return [d.subj||`擬請學生議會${act}，請審議案。`,act];
 }
 function build(k,d){
@@ -318,22 +334,41 @@ function build(k,d){
   name='提案單_人事_'+(d.name||'')+(POS[d.pos].dept?(d.dept||''):'')+(d.title||d.pos);
  }else if(k=='amend'){
   const L=d.law||'○○',ar=(d.arts||'○').replace(/^第/,'').replace(/條$/,''),art='第'+ar+(/之[一二三四五六七八九十]+$/.test(ar)?'':'條');
-  const sub={指定條文:`擬修正「${L}」${art}條文，請審議案。`,部分條文:`擬修正「${L}」部分條文，請審議案。`,全文:`擬修正「${L}」，請審議案。`}[d.scope];
+  const q=d.mode=='請備查'?'請備查案':'請審議案',sub={指定條文:`擬修正「${L}」${art}條文，${q}。`,部分條文:`擬修正「${L}」部分條文，${q}。`,全文:`擬修正「${L}」，${q}。`}[d.scope];
   const tt={指定條文:`「${L}」${art}條文修正草案`,部分條文:`「${L}」部分條文修正草案`,全文:`「${L}」修正草案`}[d.scope];
   B=proposal('法規提案',{...d,subject:sub},numbered(d.reason||'○○',true),[`請見附表「${L}」（修正草案）。`]);
   B.push({t:'break'},{t:'title',text:tt},{t:'table',w:[36,36,28],rows:[[{text:'修正條文',hd:1},{text:'現行條文',hd:1},{text:'說明',hd:1}],...d.rows.map(r=>[{text:r.a},{text:r.b},{text:r.c}])]});
   name='提案單_修正'+L;
  }else if(k=='newlaw'){
   const L=d.law||'○○';
-  B=proposal('法規提案',{...d,subject:`擬制定「${L}」（草案），請審議案。`},numbered(d.reason||'○○',true),[`請見附表「${L}」（草案）。`]);
+  const bc=d.mode=='請備查';B=proposal('法規提案',{...d,subject:bc?`擬訂定「${L}」（草案），請備查案。`:`擬制定「${L}」（草案），請審議案。`},numbered(d.reason||'○○',true),[`請見附表「${L}」（草案）。`]);
   B.push({t:'break'},{t:'title',text:`「${L}」草案`},{t:'table',w:[60,40],rows:[[{text:'條文',hd:1},{text:'說明',hd:1}],...d.rows.map(r=>[{text:r.a},{text:r.c}])]});
-  name='提案單_制定'+L;
+  name='提案單_'+(bc?'訂定':'制定')+L;
  }else if(k=='letter'){
   const {y,m,d:dd}=ymd(d.date);
   const no=d.no||`${y-1911}${String(m).padStart(2,'0')}${String(dd).padStart(2,'0')}${String(d.seq||1).padStart(3,'0')}`;
   B=[{t:'title',text:'國立政治大學學生會會長　咨'},P(`政學會字第${no}號`,{center:1}),...paras(d.body||'○○').map(s=>P(s,{ind:1})),
    P('此咨',{ind:1}),P(d.to||'學生議會'),P(''),P('會長　'+(d.signer||G.name||'○○○'),{center:1}),P('西元'+[...String(y)].map(c=>CN[c]).join('')+'年'+cn(m)+'月'+cn(dd)+'日',{center:1})];
   name='咨文_政學會字第'+no+'號';
+ }else if(k=='record'){
+  const nth=/^\d+$/.test(d.nth||'')?cn(+d.nth):(d.nth||'○○');
+  if(d.preset=='會計長代表'){
+   const sub='擬指定會計單位會計長代表，請備查案。';
+   B=proposal('人事提案',{...d,subject:sub,cosign:UNIT},['依據本會會計單位組織法第3條第4項及第5項規定，會計長以其中一人為代表行使其職權，為本會之主辦會計。前項代表之指定及變更，由會長為之，報請學生議會備查後生效；並得於會計長之任期內，預先指定其代表期間。'],
+    [`會長擬指定會計單位會計長${d.rep1||'○○○'}為會計長代表。指定代表期間自備查生效日起至${wd(d.end1)}止。`+(d.rep2?`另指定會計單位會計長${d.rep2}為候任會計長代表，指定代表期間自${wd(d.start2)}起至${wd(d.end2)}止。`:'')]);
+   name='提案單_備查_會計長代表';
+  }else if(d.preset=='部長辭職或免職'){
+   const who=(d.dept||'○○部')+'部長'+(d.who||'○○○'),act=d.act||'辭職';
+   B=proposal('一般提案',{...d,subject:`${who}${act}，請備查案。`,cosign:UNIT},['依據本會幹事會組織法第十六條規定，部門主管之免職及辭職，於公告後報請學生議會備查。'],
+    ['一、姓名',d.who||'○○○','二、部門及職稱',(d.dept||'○○部')+'部長',`三、${act}理由`,...(lines(d.why).length?lines(d.why):['○○']),`四、${act}公告日期`,wd(d.pub)]);
+   name=`提案單_備查_${d.dept||''}部長${act}`;
+  }else{
+   const chg=d.preset=='次長變動'?'變動':'',sub=`檢送第${nth}屆學生會幹事會各部門主管報請會長聘任之副主管名單及職稱${chg}，擬請學生議會備查。`;
+   B=proposal('一般提案',{...d,subject:sub,cosign:UNIT},[LAW17],[sub]);
+   B.push({t:'break'},{t:'title',text:`第${nth}屆學生會幹事會`},{t:'title2',text:`各部門主管報請會長聘任之副主管名單及職稱${chg}`},P('檢送單位：'+(d.proposer||meText()),{center:1}),
+    {t:'table',w:[37,21,21,21],rows:[[{text:'部門／副主管職稱',hd:1},{text:'姓名',hd:1},{text:'學號',hd:1},{text:'系級',hd:1}],...d.rows.map(r=>[{text:r.a||''},{text:r.b||'',c:1},{text:r.c||'',c:1},{text:r.e||'',c:1}])]});
+   name=`提案單_備查_第${nth}屆副主管名單及職稱${chg}`;
+  }
  }else if(k=='report'){
   const rows=[[{text:'部門：'+(d.dept||'○○部'),span:4}],[{text:'部長：'+(d.head||'○○○'),span:4}],[{text:'填寫日期：'+roc(d.date),span:4}],
    [{text:'時間',hd:1},{text:'工作項目',hd:1},{text:'執行情形說明',hd:1},{text:'檢討與建議',hd:1}]];
@@ -375,12 +410,23 @@ function checks(B){
   else if(/制定「/.test(s))out.push(['內容是訂新法規，應該用新訂法規。','newlaw']);
   else if(/召開臨時會/.test(s))out.push(['請議長召開臨時會用咨文。','letter']);
   if(d.preset=='聲明追認')out.push(['聲明追認要在聲明施行後 10 日內送議會（組織章程第十條之一第二項）。']);
+  if(d.preset=='總預算案')out.push(['總預算案要在該預算期間學期上課日起算四週內交付議會（預算法第二十三條第二項）。預算書另外用試算表編，由會長簽署、財務部長及會計長副署。']);
+  if(d.preset=='總決算案')out.push(['總決算案送議會三讀，第一讀由審計委員會審查（決算法第十六條之一）。決算書另外用試算表編。']);
   if(d.preset=='動支預備金')out.push(['動支第一預備金由會長核准；每項計畫或每筆累計超過五千元，才要通知預算委員會並送大會備查（預算法第三十四條）。']);
   if(d.cosign.trim()!=UNIT&&!d.cosign.trim())out.push(['議員提案要 2 人以上連署（議事規則第七條之一）；幹事會以單位提案，連署欄寫「單位提案免連署。」']);
  }
  if(n)out.push([`還有 ${n} 處 ○○ 沒填（預覽中以黃色標出）。`]);
- if(cur=='personnel'&&!/^學生會會長/.test((G.role||'').trim()))out.push(['人事案由會長提名（組織章程第九條第四項），提案人職稱請寫「學生會會長」。']);
- if(cur=='personnel'){if(!d.law)out.push(['「法源依據」還沒填。']);if(d.pos=='增置次長')out.push(['一般次長只要報議會備查；只有超過常態人數才需要這份提案。']);if(!d.sid)out.push(['學號還沒填（被提名人經歷要列學號）。'])}
+ if(cur=='personnel'&&D.personnel.pos=='研學會副總幹事'){if(!/研究生學會總幹事/.test(G.role||''))out.push(['研學會副總幹事由研究生學會總幹事提名，提案人職稱請寫「研究生學會總幹事」。'])}
+ else if(cur=='personnel'&&!/^學生會會長/.test((G.role||'').trim()))out.push(['人事案由會長提名（組織章程第九條第四項），提案人職稱請寫「學生會會長」。']);
+ if(cur=='personnel'&&D.personnel.pos=='學聯代表')out.push(['有兩位代表時，過去是寫在同一張提案單；這裡一次產一位，第二位的經歷可以貼在下載後的檔案裡。']);
+ if(cur=='record'){
+  if(d.preset=='會計長代表'){if(!d.rep1)out.push(['會計長代表的姓名還沒填。']);out.push(['會計長代表要報議會備查後才生效（會計單位組織法第三條）。'])}
+  else if(d.preset=='部長辭職或免職'){out.push(['雲端找不到部長辭職或免職備查的先例，這份是照次長備查案和議員辭職案的格式排的，送出前請先跟議會秘書處確認。'])}
+  else{if(!d.rows.some(r=>r.a.trim()&&r.b.trim()))out.push(['名單還沒填。']);else if(d.rows.some(r=>r.b.trim()&&!r.c.trim()))out.push(['名單上還有人沒填學號，過去送的名單都有列學號。']);
+   out.push(['每個部門超過兩位副主管時，要先用人事提案「增置次長」經議會同意（幹事會組織法第十七條第一項但書）。'])}
+ }
+ if((cur=='amend'||cur=='newlaw')&&d.mode=='請備查'&&/((?<!辦)法|律|條例|通則)$/.test((d.law||'').trim()))out.push([`「${d.law.trim()}」看起來是法律，法律要送審議，不能只送備查。`]);
+ if(cur=='personnel'){if(!d.law)out.push(['「法源依據」還沒填。']);if(d.pos=='增置次長')out.push(['一般次長只要報議會備查；每個部門超過兩人才需要這份提案。','record']);if(!d.sid)out.push(['學號還沒填（被提名人經歷要列學號）。'])}
  if(cur=='amend'||cur=='newlaw'){
   if(d.by=='幹事會')out.push(['幹事會的法規案要先經幹事會會議通過，並在程序暨法規委員會開會前提交（議事規則第七條）。']);
   else{const k=(d.cosign||'').split(/[、,，\s]+/).filter(Boolean).length;if(k<3)out.push(['議員提的法律案要 3 人共同提案或 3 人以上連署（議事規則第七條），連署人用「、」分隔。'])}
@@ -399,14 +445,19 @@ const F={
  personnel:[['grp','被提名人',[['row',['text','name','姓名'],['text','title','職稱']],['text','dept','部門'],['row',['text','major','系級'],['text','sid','學號','不會存在瀏覽器裡']]]],
   ['grp','內容',[['text','law','法源依據'],['area','exp','個人經歷',3],['area','plan','部門規劃',3],['text','subj','主旨（要改再填）']]],
   ['grp','提案人',[['row',['grole'],['gname']],['date','date','提案日期']]]],
- amend:[['grp','法規',[['sel','by','提案單位',['幹事會','學生議員']],['text','law','法規名稱'],['row',['sel','scope','修正範圍',['指定條文','部分條文','全文']],['text','arts','條號']]]],
+ amend:[['grp','法規',[['row',['sel','by','提案單位',['幹事會','學生議員']],['sel','mode','送議會',['請審議','請備查']]],['text','law','法規名稱'],['row',['sel','scope','修正範圍',['指定條文','部分條文','全文']],['text','arts','條號']]]],
   ['grp','內容',[['area','reason','提案緣由及說明',4]]],
   ['grp','條文對照表',[['rows',[['a','修正條文'],['b','現行條文'],['c','說明']]]]],
   ['grp','提案人',[['row',['grole'],['gname']],['date','date','提案日期'],['text','cosign','連署人']]]],
- newlaw:[['grp','法規',[['sel','by','提案單位',['幹事會','學生議員']],['text','law','法規名稱']]],['grp','內容',[['area','reason','提案緣由及說明',4]]],
+ newlaw:[['grp','法規',[['row',['sel','by','提案單位',['幹事會','學生議員']],['sel','mode','送議會',['請審議','請備查']]],['text','law','法規名稱']]],['grp','內容',[['area','reason','提案緣由及說明',4]]],
   ['grp','條文',[['rows',[['a','條文'],['c','說明']]]]],['grp','提案人',[['row',['grole'],['gname']],['date','date','提案日期'],['text','cosign','連署人']]]],
  letter:[['grp','咨文',[['area','body','內文',8]]],
   ['grp','字號與署名',[['row',['date','date','日期'],['text','seq','當日第幾號']],['text','no','字號（留空自動編，例：1141128001）'],['row',['text','to','受文者'],['text','signer','會長姓名']]]]],
+ record:d=>[
+  ...(d.preset=='會計長代表'?[['grp','會計長代表',[['row',['text','rep1','會計長代表姓名'],['date','end1','代表期間到哪天']],['text','rep2','候任代表姓名','下學期接手的會計長，沒有就留空'],['row',['date','start2','候任期間從'],['date','end2','候任期間到']]]]]
+   :d.preset=='部長辭職或免職'?[['grp','內容',[['row',['text','dept','部門'],['text','who','姓名']],['row',['sel','act','類型',['辭職','免職']],['date','pub','公告日期']],['area','why','理由',3]]]]
+   :[['grp','名單',[['text','nth','第幾屆','例：二十七'],['rows',[['a','部門／副主管職稱'],['b','姓名'],['c','學號（不會存在瀏覽器裡）'],['e','系級']]]]]]),
+  ['grp','提案人',[['row',['grole'],['gname']],['date','date','提案日期']]]],
  report:[['grp','基本資料',[['row',['sel','nth','第幾次常會',['1','2','3','4','5','6']],['date','date','填寫日期']],['row',['text','dept','部門'],['text','head','部長']]]],
   ['ainotes'],
   ['grp','工作項目',[['rows',[['s','分類'],['time','時間'],['item','工作項目'],['desc','執行情形說明'],['rev','檢討與建議']]]]]]
@@ -431,7 +482,7 @@ function field(f){
 /* ---------- 畫面 ---------- */
 const paperOf=(k,d)=>toHTML(build(k,d).B,false);
 function renderPick(){
- $('#cards').innerHTML=TYPES.map(t=>`<li class="tile t-${t.k}" data-card="${t.k}"><h2><button data-open="${t.k}">${t.n}</button></h2><p>${t.short}</p>${t.k=='general'?`<div class="subs" aria-label="${t.n}的常用情況">${t.sub.filter(s=>s!='其他').map(s=>`<button data-open="${t.k}" data-sub="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}<div class="mini" aria-hidden="true"><div class="paper">${paperOf(t.k,{...t.def(),...t.demo})}</div></div></li>`).join('');
+ $('#cards').innerHTML=TYPES.map(t=>`<li class="tile t-${t.k}" data-card="${t.k}"><h2><button data-open="${t.k}">${t.n}</button></h2><p>${t.short}</p>${t.k=='general'||t.k=='record'?`<div class="subs" aria-label="${t.n}的常用情況">${t.sub.filter(s=>s!='其他').map(s=>`<button data-open="${t.k}" data-sub="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}<div class="mini" aria-hidden="true"><div class="paper">${paperOf(t.k,{...t.def(),...t.demo})}</div></div></li>`).join('');
  $('#resume').innerHTML=last&&T(last)?`上次在做「${T(last).n}」，<button data-open="${last}" data-keep="1">繼續編輯</button>`:'';
 }
 function renderSum(){
@@ -440,7 +491,7 @@ function renderSum(){
 }
 function renderForm(){
  const t=T(cur);
- $('#form').innerHTML=(t.sub?`<div class="grp"><div class="fld"><label for="f_${t.subk}">${cur=='personnel'?'職位':'樣板'}</label><select id="f_${t.subk}" data-k="${t.subk}">${t.sub.map(o=>`<option${o==D[cur][t.subk]?' selected':''}>${esc(o)}</option>`).join('')}</select></div></div>`:'')+F[cur].map(field).join('');
+ $('#form').innerHTML=(t.sub?`<div class="grp"><div class="fld"><label for="f_${t.subk}">${cur=='personnel'?'職位':cur=='record'?'種類':'樣板'}</label><select id="f_${t.subk}" data-k="${t.subk}">${t.sub.map(o=>`<option${o==D[cur][t.subk]?' selected':''}>${esc(o)}</option>`).join('')}</select></div></div>`:'')+(typeof F[cur]=='function'?F[cur](D[cur]):F[cur]).map(field).join('');
  if(cur=='personnel')$('#f_dept').closest('.fld').hidden=!POS[D.personnel.pos].dept;
  $$('.ai').forEach(b=>b.classList.toggle('on',!!sample));
  $$('.aionly').forEach(b=>b.hidden=!sample);
@@ -456,6 +507,7 @@ function applySub(k,v){
  if(k=='general'){d.preset=v;Object.assign(d,PRESETS[v])}
  else if(k=='letter'){d.preset=v;Object.assign(d,LETTERS[v])}
  else if(k=='personnel'){d.pos=v;d.law=POS[v].law;d.title=POS[v].title;d.subj=''}
+ else if(k=='record')d.preset=v;
 }
 function setStep(i){document.body.classList.toggle('onpick',i==0);$$('#steps li').forEach((s,j)=>{s.classList.toggle('on',j==i);s.classList.toggle('done',j<i)})}
 function open(k,sub,keep){
@@ -468,7 +520,7 @@ function home(){if(cur)last=cur;save();cur=null;$('#edit').hidden=true;$('#pick'
 const msg=s=>{$('#msg').textContent=s;clearTimeout(msg.t);msg.t=setTimeout(()=>$('#msg').textContent='',6000)};
 
 /* 引導問題 */
-const ASK={personnel:{k:['personnel'],t:'用「人事提案」，再選職位。'},law:{k:['amend','newlaw'],t:'法規已經存在就用「修正法規」，要訂新的就用「新訂法規」。'},general:{k:['general'],t:'用「一般提案」。跟預算有關的，選預算解凍、追加預算或動支預備金。'},letter:{k:['letter'],t:'用「咨文」。要審的案子另外附提案單。'},report:{k:['report'],t:'用「工作報告」，照公版填三個區塊。'}};
+const ASK={personnel:{k:['personnel'],t:'用「人事提案」，再選職位。'},law:{k:['amend','newlaw'],t:'法規已經存在就用「修正法規」，要訂新的就用「新訂法規」。'},general:{k:['general'],t:'用「一般提案」。跟預算有關的，選預算解凍、追加預算或動支預備金。'},letter:{k:['letter'],t:'用「咨文」。要審的案子另外附提案單。'},report:{k:['report'],t:'用「工作報告」，照公版填三個區塊。'},record:{k:['record','amend'],t:'次長名單、會計長代表、部長辭職用「備查案」。辦法修正要備查的，用「修正法規」再選「請備查」。'}};
 function applyAsk(){
  const v=($('#ask input:checked')||{}).value,a=ASK[v];
  $$('.tile').forEach(c=>{c.classList.toggle('dim',!!a&&!a.k.includes(c.dataset.card));c.classList.toggle('hit',!!a&&a.k.includes(c.dataset.card))});
@@ -493,7 +545,7 @@ $('#form').addEventListener('input',e=>{
 });
 $('#form').addEventListener('click',async e=>{
  const d=D[cur];
- if(e.target.id=='addrow'){d.rows.push(cur=='report'?{s:(d.rows.at(-1)||{}).s||'done',time:'',item:'',desc:'',rev:''}:{a:'',b:'',c:''});renderForm();render();const ts=$$('.rowc');ts.at(-1).querySelector('textarea').focus();return}
+ if(e.target.id=='addrow'){d.rows.push(cur=='report'?{s:(d.rows.at(-1)||{}).s||'done',time:'',item:'',desc:'',rev:''}:cur=='record'?{a:'',b:'',c:'',e:''}:{a:'',b:'',c:''});renderForm();render();const ts=$$('.rowc');ts.at(-1).querySelector('textarea').focus();return}
  const del=e.target.closest('[data-del]');if(del){d.rows.splice(+del.dataset.del,1);renderForm();render();msg('已刪除一列。');return}
  const k=e.target.dataset.ai;if(k&&sample)await runAI(k,e.target);
 });
