@@ -9,6 +9,6 @@
 
 選文件、填內容，依學生議會公版格式產生，可以下載 Word 或貼進 Google 文件。
 
-- 網址：https://nccusa.github.io/council-docs/
+- 網址：https://nccusa.tw/council-docs/
 - 填的內容只存在使用者自己的瀏覽器裡，不會上傳；學號（人事提案、次長名單）不會存。
 - 格式依據議會公版提案單、第25～27屆實際送過的案子、第26屆咨文與「［範本］部_一常工作報告」；法源條號在 2026-11-28 對照[議會現行法規](https://sc.video.nccu.edu.tw/km/1273)。議會修法後要回來更新 `index.html` 裡的法源。
